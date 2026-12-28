@@ -1,0 +1,6 @@
+MatPBRBasic : "{AD04B939A2C3F083}Assets/_BaseMaterials/Equipment_MatPBRBasic.emat" {
+ Emissive 1 0.95 0.86 0
+ EmissiveLV 3
+ SurfaceProperties "{5EAA7FB0A83F90CF}Common/Materials/Game/plastic.gamemat"
+ BCRMap "{630AAD5A85480B22}Assets/Items/Equipment/Flashlights/BFL_Flashlight/Data/BFL_Flashlight_LED_BCR.edds"
+}

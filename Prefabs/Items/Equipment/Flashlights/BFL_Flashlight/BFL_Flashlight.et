@@ -1,0 +1,161 @@
+GameEntity : "{5C848F741AE1CE15}Prefabs/Items/Core/ItemGameEntity_base.et" {
+ ID "56A4B11C0BE428DA"
+ components {
+  ParametricMaterialInstanceComponent "{8D3C1864038B0F13}" {
+   ColorEmissive 1 0.955 0.87 1
+   EmissiveMultiplier 0
+  }
+  InventoryItemComponent "{56A4B11C0BE428C5}" {
+   Attributes SCR_ItemAttributeCollection "{56A4B11C0BE428F0}" {
+    ItemDisplayName UIInfo "{56A4B11C0BE428F6}" {
+     Name "High-Power Flashlight"
+     Description "Long-body aluminium flashlight with a deep reflector. Throws a wide, far-reaching white beam."
+     Icon "{5C2146661B83B7DB}UI/Textures/QuickMenu/Icons/flashlight_MX991U.edds"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{56A4B11C0BE428FB}" {
+     Weight 0.42
+     SizeSetupStrategy Manual
+     ItemDimensions 5 5 5
+     ItemVolume 300
+     RestingUP Right
+     RestingAdditiveOffsetLS -0.03 0 0
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{E33FF62785AC5A40}" {
+     AnimationAttachments {
+      AnimationAttachmentInfo "{DBABB6F622A134E9}" {
+       AnimGraph "{82906ACD75DF8523}Assets/Items/Equipment/workspaces/Flashlight_MX991.agr"
+       AnimInstance "{903E4A0B96B34B8F}Assets/Items/Equipment/workspaces/MX991_player.asi"
+       BindingName "Gadget"
+      }
+     }
+     AllowInspection 1
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{61F8A72E503BFDE4}" {
+      CameraOrbitAngles -25 -25 0
+      CameraDistanceToItem 0.6
+      FOV 20
+     }
+     CharacterModifierAttributes "{38DFA87EEC6E1239}" {
+      CanBeEquippedInVehicle 0
+     }
+     SCR_SelectionMenuPreviewAttributes "{354D66274AA9736A}" {
+      m_fCustomFov 11
+     }
+    }
+    CommonItemType "BFL_HANDHELD_FLASHLIGHT"
+    m_SlotType SLOT_GADGETS_STORAGE
+   }
+  }
+  MeshObject "{014E21A5AC7E6173}" {
+   Object "{B712E78B368C15A6}Assets/Items/Equipment/Flashlights/BFL_Flashlight/BFL_Flashlight.xob"
+   InheritVisibility 1
+  }
+  RigidBody "{464E0890C1B058A1}" {
+   LinearDamping 0.05
+   AngularDamping 0.05
+   ModelGeometry 1
+  }
+  BFL_HandheldFlashlightComponent "{4DFB34B298125D62}" {
+   m_eUseMask 7
+   m_sDisplayPrefab "{59AF4D40B94124A1}Prefabs/Items/Equipment/Flashlights/BFL_Flashlight/BFL_Flashlight_Display.et"
+   m_eAnimVariable MX991
+   m_fEmissiveIntensity 120
+   m_aLenseArray {
+    SCR_LenseColor "{5135EC267B3449C6}" {
+     m_sDescription "White"
+     m_vLenseColor 1 0.955 0.87
+     m_fLightValue 11
+    }
+   }
+  }
+  SCR_SoundDataComponent "{384E6D5296E5FC41}" {
+   m_aAudioSourceConfiguration {
+    SCR_AudioSourceConfiguration "{1B58838AED52F9D3}" {
+     m_sSoundProject "{0026043E3CD828D0}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic_Metallic.acp"
+     m_sSoundEventName "SOUND_PICK_UP"
+    }
+    SCR_AudioSourceConfiguration "{EA9EF65CBE71D610}" {
+     m_sSoundProject "{0026043E3CD828D0}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic_Metallic.acp"
+     m_sSoundEventName "SOUND_EQUIP"
+     m_eFlags 0
+    }
+    SCR_AudioSourceConfiguration "{A6C1ECA13E92ADC2}" {
+     m_sSoundProject "{7F55C292FBA55048}Sounds/Items/_SharedData/Drop/Items_Drop_Generic_Metallic.acp"
+     m_sSoundEventName "SOUND_DROP"
+    }
+    SCR_AudioSourceConfiguration "{4F80E273119B961C}" {
+     m_sSoundProject "{1ED3A632A228710C}Sounds/Items/Equipment/Flashlights/Items_Flashlights.acp"
+     m_sSoundEventName "SOUND_FLASHLIGHT_ON"
+     m_eFlags 0
+    }
+    SCR_AudioSourceConfiguration "{B7861D4384367982}" {
+     m_sSoundProject "{1ED3A632A228710C}Sounds/Items/Equipment/Flashlights/Items_Flashlights.acp"
+     m_sSoundEventName "SOUND_FLASHLIGHT_OFF"
+     m_eFlags 0
+    }
+   }
+  }
+  ActionsManagerComponent "{56A4B11C0BE428FF}" {
+   ActionContexts {
+    UserActionContext "{A02EE47110DB8BC4}" {
+     ContextName "lens"
+     Position PointInfo "{C6D1B00B8AC98AC4}" {
+      Offset 0 0.15 0
+     }
+     Radius 0.1
+    }
+   }
+   additionalActions {
+    SCR_EquipItemAction "{B63F76B6826F9955}" : "{068D8D646964D12A}Prefabs/Characters/Core/Actions/EquipGadgetAction.conf" {
+    }
+    SCR_SwitchFlashlightLensAction "{CD0E9A929EAB466D}" {
+     ParentContextList {
+      "lens"
+     }
+     UIInfo UIInfo "{D0628570F9A08F18}" {
+      Name "#AR-UserAction_FlashlightChangeColor"
+     }
+    }
+   }
+  }
+  GadgetGamepadEffectsManagerComponent "{F06C5E166C8248AC}" {
+   OwnedEffects {
+    GamepadTriggerEffect "{382CD3CBDDDE720A}" : "{7D39CAE0A72D6C51}Prefabs/Weapons/Core/Configs/TriggerEffects/ADS/TriggerEffect_ADSGadget.conf" {
+    }
+    GamepadTriggerEffect "{7EBA88298013FEEC}" : "{F518B28F67EC05AD}Prefabs/Weapons/Core/Configs/TriggerEffects/Charged/TriggerEffect_ChargedGadget.conf" {
+    }
+   }
+  }
+  RplComponent "{56A4B11C0BE428EA}" {
+   "Parent Node From Parent Entity" 0
+  }
+  Hierarchy "{C6041F5600A6E37C}" {
+  }
+ }
+ {
+  LightEntity {
+   ID "7DD0F2A0B64CC1A3"
+   components {
+    Hierarchy "{9AD12AE13DC0FCE7}" {
+    }
+   }
+   coords 0 0.158 0
+   angleX 90
+   Color 1 0.955 0.87 1
+   LV 11
+   ProjectionMap "{EBEDC56B4E0ECBA5}Common/Textures/Light_profiles/LightProfile_Flashlight_01_Mask.edds"
+   ClipEV -10
+   Enabled 0
+   Type Spot
+   Radius 150
+   SpotAngle 115
+   Dynamic 1
+   Visualization Disabled
+   VolLightOffset 0.01
+   VolLightScale 0.1
+   VolLightIntensity 0.02
+   LensFlareScale 0.4
+  }
+ }
+}

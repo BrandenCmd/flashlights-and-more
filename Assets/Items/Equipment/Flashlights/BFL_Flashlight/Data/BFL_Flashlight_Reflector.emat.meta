@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CA794F77C8571257}Assets/Items/Equipment/Flashlights/BFL_Flashlight/Data/BFL_Flashlight_Reflector.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,78 @@
+MetaFileClass {
+ Name "{B712E78B368C15A6}Assets/Items/Equipment/Flashlights/BFL_Flashlight/BFL_Flashlight.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{6B382DA4FBF9E337}" {
+     SourceMaterial "BFL_Flashlight_531F5E8F3D4CA7E7"
+     AssignedMaterial "{531F5E8F3D4CA7E7}Assets/Items/Equipment/Flashlights/BFL_Flashlight/Data/BFL_Flashlight.emat"
+    }
+    MaterialAssignClass "{6B382DA4FBF9E320}" {
+     SourceMaterial "BFL_Flashlight_Reflector_CA794F77C8571257"
+     AssignedMaterial "{CA794F77C8571257}Assets/Items/Equipment/Flashlights/BFL_Flashlight/Data/BFL_Flashlight_Reflector.emat"
+    }
+    MaterialAssignClass "{6B382DA4FBF9E32C}" {
+     SourceMaterial "BFL_Flashlight_LED_58E606185189DBB7"
+     AssignedMaterial "{58E606185189DBB7}Assets/Items/Equipment/Flashlights/BFL_Flashlight/Data/BFL_Flashlight_LED.emat"
+    }
+    MaterialAssignClass "{6B382DA4FBF9E329}" {
+     SourceMaterial "BFL_Flashlight_Glass_B64B8F245037D54C"
+     AssignedMaterial "{B64B8F245037D54C}Assets/Items/Equipment/Flashlights/BFL_Flashlight/Data/BFL_Flashlight_Glass.emat"
+    }
+   }
+   MeshParams {
+    MeshParam BFL_Flashlight {
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_BFL_Flashlight_01 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{DFAD927815FE1E61}Common/Materials/Game/Gadgets/gadget_plastic.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_BFL_Flashlight_02 {
+     LayerPreset "CharNoCollide"
+     SurfaceProperties {
+      "{DFAD927815FE1E61}Common/Materials/Game/Gadgets/gadget_plastic.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_BFL_Flashlight {
+     LayerPreset "FireView"
+     SurfaceProperties {
+      "{DFAD927815FE1E61}Common/Materials/Game/Gadgets/gadget_plastic.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{6B382D5CFE4B79CC}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{6B382D5CFE4B7BF6}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{6B382D5CFE4B7B96}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{6B382D5CFE4B7A3E}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+   Common TXOCommonClass "{6B382D5CFE4B7AE9}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{6B382D5CFE4B7A86}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+ }
+}
