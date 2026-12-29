@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5FAFBF9CB3AB985F}Assets/Items/Equipment/Chemlights/BFL_Chemlight/Data/BFL_Chemlight_Green.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,61 @@
+GameEntity : "{078C6DA844EE2A2F}Prefabs/Items/Equipment/Chemlights/BFL_Chemlight/BFL_Chemlight_base.et" {
+ ID "56A4B11C0BE428DA"
+ components {
+  ParametricMaterialInstanceComponent "{BB4B35F6B217EB31}" {
+   ColorEmissive 0.82 0.92 1 1
+  }
+  InventoryItemComponent "{56A4B11C0BE428C5}" {
+   Attributes SCR_ItemAttributeCollection "{56A4B11C0BE428F0}" {
+    ItemDisplayName UIInfo "{56A4B11C0BE428F6}" {
+     Name "Chemlight (White) High Intensity"
+     Description "6-inch white chemlight. Very bright for a short time: lights up to 11 m around it and glows for 30 minutes, fading over time. Once cracked it cannot be switched off."
+    }
+   }
+  }
+  MeshObject "{6F560FC5AF1663B0}" {
+   Materials {
+    MaterialAssignClass "{61FC5D2FFE362416}" {
+     SourceMaterial "BFL_Chemlight_Green_5FAFBF9CB3AB985F"
+     AssignedMaterial "{9AD6712D13BEA3D9}Assets/Items/Equipment/Chemlights/BFL_Chemlight/Data/BFL_Chemlight_White.emat"
+    }
+   }
+  }
+  BFL_ChemlightComponent "{5CCB7273CF1318DE}" {
+   m_aFade {
+    BFL_ChemlightFade "{FABB2C7B68D8762D}" {
+     m_fMinutes 0
+     m_fBrightness 1
+    }
+    BFL_ChemlightFade "{1DD9E85B4D516910}" {
+     m_fMinutes 5
+     m_fBrightness 0.8
+    }
+    BFL_ChemlightFade "{B18430A3493B383A}" {
+     m_fMinutes 15
+     m_fBrightness 0.6
+    }
+    BFL_ChemlightFade "{6361B4C492BDB1B5}" {
+     m_fMinutes 25
+     m_fBrightness 0.4
+    }
+    BFL_ChemlightFade "{F44D42E11746CFB5}" {
+     m_fMinutes 30
+     m_fBrightness 0.15
+    }
+   }
+   m_vLightColor 0.82 0.92 1
+   m_fLightValue 3.822
+   m_fGlow 56
+  }
+ }
+ {
+  LightEntity {
+   ID "D64967CEC93EF0CC"
+   Color 0.82 0.92 1 1
+   LV 3.822
+   Radius 11
+   CastShadow 1
+   NearPlane 0.1
+  }
+ }
+}

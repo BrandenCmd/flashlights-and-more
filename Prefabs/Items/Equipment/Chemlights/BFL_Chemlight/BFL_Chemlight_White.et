@@ -1,0 +1,59 @@
+GameEntity : "{078C6DA844EE2A2F}Prefabs/Items/Equipment/Chemlights/BFL_Chemlight/BFL_Chemlight_base.et" {
+ ID "56A4B11C0BE428DA"
+ components {
+  ParametricMaterialInstanceComponent "{BB4B35F6B217EB31}" {
+   ColorEmissive 0.82 0.92 1 1
+  }
+  InventoryItemComponent "{56A4B11C0BE428C5}" {
+   Attributes SCR_ItemAttributeCollection "{56A4B11C0BE428F0}" {
+    ItemDisplayName UIInfo "{56A4B11C0BE428F6}" {
+     Name "Chemlight (White) Standard"
+     Description "6-inch white chemlight. Marks a spot: lights up to 4.5 m around it and glows for 8 hours, fading over time. Once cracked it cannot be switched off."
+    }
+   }
+  }
+  MeshObject "{6F560FC5AF1663B0}" {
+   Materials {
+    MaterialAssignClass "{61FC5D2FFE362416}" {
+     SourceMaterial "BFL_Chemlight_Green_5FAFBF9CB3AB985F"
+     AssignedMaterial "{9AD6712D13BEA3D9}Assets/Items/Equipment/Chemlights/BFL_Chemlight/Data/BFL_Chemlight_White.emat"
+    }
+   }
+  }
+  BFL_ChemlightComponent "{5CCB7273CF1318DE}" {
+   m_aFade {
+    BFL_ChemlightFade "{C481531C18688AFC}" {
+     m_fMinutes 0
+     m_fBrightness 1
+    }
+    BFL_ChemlightFade "{19C21290002615D0}" {
+     m_fMinutes 10
+     m_fBrightness 0.45
+    }
+    BFL_ChemlightFade "{47380BBB6C47E5DF}" {
+     m_fMinutes 60
+     m_fBrightness 0.25
+    }
+    BFL_ChemlightFade "{FB9467A73D5882B6}" {
+     m_fMinutes 300
+     m_fBrightness 0.12
+    }
+    BFL_ChemlightFade "{84C4F6EE60011CD3}" {
+     m_fMinutes 480
+     m_fBrightness 0.07
+    }
+   }
+   m_vLightColor 0.82 0.92 1
+   m_fLightValue 1.085
+   m_fGlow 22
+  }
+ }
+ {
+  LightEntity {
+   ID "D64967CEC93EF0CC"
+   Color 0.82 0.92 1 1
+   LV 1.085
+   Radius 4.5
+  }
+ }
+}

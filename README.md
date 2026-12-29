@@ -1,25 +1,27 @@
 # Flashlights & More
 
-Lights for Arma Reforger: a bright handheld flashlight that you aim where you look, and a crewed searchlight on a tripod. Each comes in a high-power (HP) and a low-power (LP) version.
+Lights for Arma Reforger: a bright handheld flashlight that you aim where you look, a crewed searchlight on a tripod, and 6-inch chemlights to crack and throw. The flashlight and the searchlight each come in a High-Power and a Standard version.
 
 ## Which light to pick
 
 | Light | Range | Used as | Cost | Good for |
 | --- | --- | --- | --- | --- |
-| **Flashlight HP** | 90 m | Handheld | 5 supplies | Open ground |
-| **Flashlight LP** | 45 m | Handheld | 5 supplies | Buildings and close woods |
-| **Searchlight HP** | 360 m | Crewed tripod | 50 supplies | Airfields and long approaches |
-| **Searchlight LP** | 180 m | Crewed tripod | 50 supplies | Checkpoints and small bases |
+| **Flashlight High-Power** | 90 m | Handheld | 5 supplies | Open ground |
+| **Flashlight Standard** | 45 m | Handheld | 5 supplies | Buildings and close woods |
+| **Searchlight High-Power** | 360 m | Crewed tripod | 50 supplies | Airfields and long approaches |
+| **Searchlight Standard** | 180 m | Crewed tripod | 50 supplies | Checkpoints and small bases |
+| **Chemlight Standard** | 3 to 5 m around it | Held, thrown or dropped | 1 supply | Marking a spot for hours |
+| **Chemlight High Intensity** | 11 to 20 m around it | Held, thrown or dropped | 2 supplies | Lighting a room or a landing spot for minutes |
 
-The LP versions are separate items. They reach half as far as the HP versions and have half the brightness. The models, beam shapes, stances and controls are the same. The description of each light in the game also states its range.
+The Standard versions of the flashlight and searchlight are separate items. They reach half as far as the High-Power versions and have half the brightness. The models, beam shapes, stances and controls are the same. The description of each light in the game also states its range.
 
-## Flashlight HP and LP
+## Flashlight High-Power and Standard
 
 Both are held in the hand, never clipped to the character. You can carry one of each.
 
 - **Two ways to hold it.** On its own, the flashlight is raised beside the head. With a pistol out, it is held in a crossed-wrist stance and the pistol can still be aimed and fired.
 - **Follows the pistol.** The stance works while aiming down the sights and when the pistol is lowered. When the pistol is fully lowered, the light moves up beside the head.
-- **Stronger than the stock flashlights.** The HP version reaches 90 m and the LP version 45 m, compared with 40 m for the stock ones.
+- **Stronger than the stock flashlights.** The High-Power version reaches 90 m and the Standard version 45 m, compared with 40 m for the stock ones.
 - **Beam like a real flashlight.** A small bright centre of about 6° fades quickly into a wide, dim spill of about 64°. The spill is a little brighter than in real life, so you can see around you.
 - **Stays lit when dropped.** If the holder dies with the light on, it falls to the ground and keeps shining until someone picks it up.
 - **Own model and textures.**
@@ -35,26 +37,64 @@ These are the game's own flashlight controls, shown with their default bindings.
 | Take out or put away | Tap `L` | Hold D-pad up |
 | Light on or off | Hold `L` | Double-press D-pad up |
 
-If you also carry a stock flashlight, the handheld one is used first. If you carry both the HP and the LP version, the key works with the one you have out.
+If you also carry a stock flashlight, the handheld one is used first. If you carry both the High-Power and the Standard version, the key works with the one you have out.
 
-## Searchlight HP and LP
+## Searchlight High-Power and Standard
 
 A lamp on a tripod with a battery box, crewed by one person like an emplacement.
 
 - **Turns all the way round.** The operator holds both handles, walks around the tripod with the lamp, and can tilt it from 35° down to 60° up.
-- **Two ranges.** The HP version reaches 360 m and the LP version 180 m. The beam is narrow, as on a real searchlight: a bright centre of 4 to 5° with very little light around it, about 0.5% of the brightness of the centre.
+- **Two ranges.** The High-Power version reaches 360 m and the Standard version 180 m. The beam is narrow, as on a real searchlight: a bright centre of 4 to 5° with very little light around it, about 0.5% of the brightness of the centre.
 - **Easy to switch.** Whoever operates it uses the flashlight key (`L`, or D-pad up). Anyone standing next to it can use the action on the lamp.
 - **Can be destroyed.** It breaks when it takes enough damage.
 
 In Game Master both are listed with the tripods of the US, USSR and FIA. Both are also in the list for building emplacements and cost 50 supplies each.
 
+## Chemlights
+
+Light sticks, 6 inches (15 cm) long, that are cracked once and then glow until they are used up. In the game they are named by colour and strength, such as "Chemlight (Green) Standard" or "Chemlight (Red) High Intensity".
+
+| Strength | Colours | Lights up | Glows for |
+| --- | --- | --- | --- |
+| **Standard** | Green, Yellow | 5 m | 12 hours |
+| **Standard** | Orange | 4.5 m | 12 hours |
+| **Standard** | Red | 3 m | 12 hours |
+| **Standard** | White | 4.5 m | 8 hours |
+| **Standard** | Blue | 3 m | 8 hours |
+| **High Intensity** | Yellow, White, Red | 11 m | 30 minutes |
+| **High Intensity** | Orange | 20 m | 5 minutes |
+
+- **Fades like a real one.** A stick is brightest just after it is cracked. A Standard one is down to a quarter after an hour and stays faint for the rest of its time.
+- **Cannot be switched off.** Put it in a pocket to hide the light. It keeps burning down there.
+- **Held in the left hand**, in front of the chest.
+- **Keeps glowing on the ground**, whether it was thrown, dropped from the inventory or fell when its holder died. Anyone can pick it up again.
+- **Everyone sees the same**, including players who join later.
+
+They are in the US, USSR and FIA arsenals under equipment. A Standard one costs 1 supply and a High Intensity one costs 2.
+
+### Controls
+
+Take a chemlight in the hand from the inventory or a quick slot. The game shows the controls while you hold it.
+
+| Action | Keyboard | Gamepad |
+| --- | --- | --- |
+| Crack it | `R` | Right trigger |
+| Throw it, once it glows | `R` | Right trigger |
+| Put it away | Left mouse button | `Y` |
+
+A throw goes where you look, about 15 m on level ground.
+
 ## Good to know
+
+- A chemlight that still glows stays on the ground for up to 2 hours, then the game cleans it up like other dropped items.
+- After a server restart or in a loaded save, chemlights are unused again.
+- There are no infrared chemlights, because the base game has no night vision to see them with.
 
 - While lying down with a pistol, the flashlight uses the raised hold.
 - The flashlight cannot be held together with a pistol inside a vehicle, or while climbing or swimming.
 - All of the lights get dimmer towards the end of their range.
 - The game does not draw a light that reaches more than about 500 m from your camera. If you stand further along a searchlight's beam, the mod therefore draws the far part with a second light on your PC. It leaves the far part out when something blocks the beam before it.
-- Multiplayer was tested with two players on a hosted game, and with one player on a dedicated server.
+- Multiplayer was tested with two players on a hosted game, and with one player on a dedicated server. The chemlights were tested with one player on a dedicated server, together with soldiers run by the server.
 
 ## Working on the mod
 
@@ -72,4 +112,4 @@ Copyright (c) 2026 BrandenCmd. Licensed under the [Arma Public License Share Ali
 - Use it in Arma games only.
 - Share adapted versions under the same license.
 
-The flashlight and searchlight prefabs are based on base game prefabs, and the mod uses base game animations, sounds, materials and icons by reference. That content belongs to Bohemia Interactive. This mod is not made or endorsed by Bohemia Interactive.
+The prefabs are based on base game prefabs, and the mod uses base game animations, sounds, materials and icons by reference. That content belongs to Bohemia Interactive. This mod is not made or endorsed by Bohemia Interactive.

@@ -1,0 +1,115 @@
+GameEntity : "{5C848F741AE1CE15}Prefabs/Items/Core/ItemGameEntity_base.et" {
+ ID "56A4B11C0BE428DA"
+ components {
+  ParametricMaterialInstanceComponent "{BB4B35F6B217EB31}" {
+   EmissiveMultiplier 0
+  }
+  InventoryItemComponent "{56A4B11C0BE428C5}" {
+   Attributes SCR_ItemAttributeCollection "{56A4B11C0BE428F0}" {
+    ItemPhysAttributes ItemPhysicalAttributes "{56A4B11C0BE428FB}" {
+     Weight 0.025
+     SizeSetupStrategy Manual
+     ItemDimensions 5 5 5
+     ItemVolume 35
+     RestingUP Right
+     RestingAdditiveOffsetLS -0.0085 0 0
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{B2BA76D02A91B347}" {
+     AnimationAttachments {
+      AnimationAttachmentInfo "{6369085D654D625F}" {
+       AnimGraph "{82906ACD75DF8523}Assets/Items/Equipment/workspaces/Flashlight_MX991.agr"
+       AnimInstance "{903E4A0B96B34B8F}Assets/Items/Equipment/workspaces/MX991_player.asi"
+       BindingName "Gadget"
+      }
+     }
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{2680DF32B12A7726}" {
+      CameraOrbitAngles -25 -25 0
+      CameraDistanceToItem 0.5
+      FOV 20
+     }
+     CharacterModifierAttributes "{5FC1AA44C8294F46}" {
+      CanBeEquippedInVehicle 0
+     }
+     SCR_SelectionMenuPreviewAttributes "{83B35C85FC1D3DC4}" {
+      m_fCustomFov 11
+     }
+    }
+    CommonItemType "BFL_CHEMLIGHT"
+    m_SlotType SLOT_GADGETS_STORAGE
+   }
+  }
+  MeshObject "{6F560FC5AF1663B0}" {
+   Object "{FF1ACFB04C13F0DF}Assets/Items/Equipment/Chemlights/BFL_Chemlight/BFL_Chemlight.xob"
+   InheritVisibility 1
+  }
+  RigidBody "{E9E8EC42CE7879DE}" {
+   LinearDamping 0.1
+   AngularDamping 1.2
+   ModelGeometry 1
+  }
+  BFL_ChemlightComponent "{5CCB7273CF1318DE}" {
+   m_eUseMask 7
+   m_eAnimVariable MX991
+  }
+  SCR_SoundDataComponent "{46AE9AB57327AF1B}" {
+   m_aAudioSourceConfiguration {
+    SCR_AudioSourceConfiguration "{78142D72815F3A51}" {
+     m_sSoundProject "{12A94705DF2BFD25}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic.acp"
+     m_sSoundEventName "SOUND_PICK_UP"
+    }
+    SCR_AudioSourceConfiguration "{9CC809F9EC04BFB4}" {
+     m_sSoundProject "{12A94705DF2BFD25}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic.acp"
+     m_sSoundEventName "SOUND_EQUIP"
+     m_eFlags 0
+    }
+    SCR_AudioSourceConfiguration "{048FBECE5C7DB4F7}" {
+     m_sSoundProject "{CC0E5A1324E761C1}Sounds/Items/_SharedData/Drop/Items_Drop_Generic.acp"
+     m_sSoundEventName "SOUND_DROP"
+    }
+    SCR_AudioSourceConfiguration "{6D052296E3D9BAAA}" {
+     m_sSoundProject "{1ED3A632A228710C}Sounds/Items/Equipment/Flashlights/Items_Flashlights.acp"
+     m_sSoundEventName "SOUND_FLASHLIGHT_ON"
+     m_eFlags 0
+    }
+   }
+  }
+  ActionsManagerComponent "{56A4B11C0BE428FF}" {
+   additionalActions {
+    SCR_EquipItemAction "{2A577256EED28D7B}" : "{068D8D646964D12A}Prefabs/Characters/Core/Actions/EquipGadgetAction.conf" {
+    }
+   }
+  }
+  GadgetGamepadEffectsManagerComponent "{8D27CEF9B35F9567}" {
+   OwnedEffects {
+    GamepadTriggerEffect "{BB69A67526727B3C}" : "{F518B28F67EC05AD}Prefabs/Weapons/Core/Configs/TriggerEffects/Charged/TriggerEffect_ChargedGadget.conf" {
+    }
+   }
+  }
+  RplComponent "{56A4B11C0BE428EA}" {
+   "Parent Node From Parent Entity" 0
+  }
+  Hierarchy "{4BE950D00ADD5150}" {
+  }
+ }
+ {
+  LightEntity {
+   ID "D64967CEC93EF0CC"
+   components {
+    Hierarchy "{74853616B02245CC}" {
+    }
+   }
+   LV 1.5
+   ClipEV -10
+   Enabled 0
+   Type Point
+   Radius 5
+   DistanceAttenuation 1
+   Dynamic 1
+   CastShadow 0
+   Visualization Disabled
+   LensFlareType Disabled
+  }
+ }
+}

@@ -4,8 +4,8 @@ GameEntity : "{8E893CBD9E607231}Prefabs/Items/Equipment/Flashlights/BFL_Flashlig
   InventoryItemComponent "{56A4B11C0BE428C5}" {
    Attributes SCR_ItemAttributeCollection "{56A4B11C0BE428F0}" {
     ItemDisplayName UIInfo "{56A4B11C0BE428F6}" {
-     Name "Flashlight LP"
-     Description "Low-power handheld flashlight. Range: 45 m. The HP version reaches twice as far."
+     Name "Flashlight Standard"
+     Description "Standard handheld flashlight. Range: 45 m. The High-Power version reaches twice as far."
     }
    }
   }

@@ -157,8 +157,8 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
   }
   SCR_EditableVehicleComponent "{372AB3533EE28570}" : "{DB0ABB728C324D7B}Prefabs/Editor/Components/Static_SCR_EditableEntityComponent.ct" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
-    Name "Searchlight HP"
-    Description "High-power searchlight on a tripod, turned and tilted by one person. Range: 360 m. The LP version reaches half as far."
+    Name "Searchlight High-Power"
+    Description "High-power searchlight on a tripod, turned and tilted by one person. Range: 360 m. The Standard version reaches half as far."
     Icon "{C9E7C9C9DE28F3B7}UI/Textures/Editor/EditableEntities/Vehicles/EditableEntity_Vehicle_Turret_MachineGun.edds"
     m_Image "{6C5A371BE457C171}UI/Textures/EditorPreviews/BFL_Searchlight.edds"
     m_aAuthoredLabels + {

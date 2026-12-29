@@ -486,7 +486,7 @@ class BFL_HandheldFlashlightComponent : SCR_FlashlightComponent
 
 	//------------------------------------------------------------------------------------------------
 	//! \return true when an animation needs the left hand
-	protected bool IsLeftHandBusy(notnull CharacterControllerComponent controller)
+	static bool IsLeftHandBusy(notnull CharacterControllerComponent controller)
 	{
 		return controller.IsReloading() || controller.IsUsingItem() || controller.IsPlayingItemGesture() || controller.IsPlayingGesture()
 			|| controller.IsChangingItem() || controller.IsMeleeAttack() || controller.GetInspect() || controller.IsClimbing() || controller.IsFalling();

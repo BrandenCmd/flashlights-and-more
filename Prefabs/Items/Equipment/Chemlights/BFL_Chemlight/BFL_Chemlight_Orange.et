@@ -1,0 +1,59 @@
+GameEntity : "{078C6DA844EE2A2F}Prefabs/Items/Equipment/Chemlights/BFL_Chemlight/BFL_Chemlight_base.et" {
+ ID "56A4B11C0BE428DA"
+ components {
+  ParametricMaterialInstanceComponent "{BB4B35F6B217EB31}" {
+   ColorEmissive 1 0.3 0.02 1
+  }
+  InventoryItemComponent "{56A4B11C0BE428C5}" {
+   Attributes SCR_ItemAttributeCollection "{56A4B11C0BE428F0}" {
+    ItemDisplayName UIInfo "{56A4B11C0BE428F6}" {
+     Name "Chemlight (Orange) Standard"
+     Description "6-inch orange chemlight. Marks a spot: lights up to 4.5 m around it and glows for 12 hours, fading over time. Once cracked it cannot be switched off."
+    }
+   }
+  }
+  MeshObject "{6F560FC5AF1663B0}" {
+   Materials {
+    MaterialAssignClass "{7F83D8F9B06318C0}" {
+     SourceMaterial "BFL_Chemlight_Green_5FAFBF9CB3AB985F"
+     AssignedMaterial "{8859D7EBB4B8FA63}Assets/Items/Equipment/Chemlights/BFL_Chemlight/Data/BFL_Chemlight_Orange.emat"
+    }
+   }
+  }
+  BFL_ChemlightComponent "{5CCB7273CF1318DE}" {
+   m_aFade {
+    BFL_ChemlightFade "{7FD291E23427FED2}" {
+     m_fMinutes 0
+     m_fBrightness 1
+    }
+    BFL_ChemlightFade "{753344ADD823ECF8}" {
+     m_fMinutes 10
+     m_fBrightness 0.45
+    }
+    BFL_ChemlightFade "{EDB2DB49CF856EFA}" {
+     m_fMinutes 60
+     m_fBrightness 0.25
+    }
+    BFL_ChemlightFade "{9FE94DBFBE64824A}" {
+     m_fMinutes 300
+     m_fBrightness 0.12
+    }
+    BFL_ChemlightFade "{FEEE55836F59C755}" {
+     m_fMinutes 720
+     m_fBrightness 0.05
+    }
+   }
+   m_vLightColor 1 0.27 0.02
+   m_fLightValue 1.085
+   m_fGlow 22
+  }
+ }
+ {
+  LightEntity {
+   ID "D64967CEC93EF0CC"
+   Color 1 0.27 0.02 1
+   LV 1.085
+   Radius 4.5
+  }
+ }
+}

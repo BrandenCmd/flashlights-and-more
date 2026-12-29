@@ -178,6 +178,39 @@ class BFL_ArmPose
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Turns the hand in line with the forearm so that the wrist stays unbent, the grip stays where it is
+	//! \param[inout] hand wanted hand matrix in character space
+	//! \param[in] elbow direction the elbow should point to, in character space
+	void StraightenWrist(inout vector hand[4], vector elbow)
+	{
+		vector chest[4], shoulder[4], arm[4], armTwist[4], forearm[4], forearmTwist[4], animatedHand[4];
+		m_Character.GetAnimation().GetBoneMatrix(m_iChest, chest);
+		ChildMatrix(chest, m_iShoulder, shoulder);
+		ChildMatrix(shoulder, m_iArm, arm);
+		ChildMatrix(arm, m_iArmTwist, armTwist);
+		ChildMatrix(armTwist, m_iForearm, forearm);
+		ChildMatrix(forearm, m_iForearmTwist, forearmTwist);
+		ChildMatrix(forearmTwist, m_iHand, animatedHand);
+		float upper = vector.Distance(arm[3], forearm[3]);
+		float lower = vector.Distance(forearm[3], animatedHand[3]);
+		vector grip = GRIP_CENTER.Multiply4(hand);
+
+		// Turning the hand moves the wrist, which moves the elbow again
+		for (int i = 0; i < 4; i++)
+		{
+			vector reach = hand[3] - arm[3];
+			float distance = Math.Clamp(reach.Length(), 0.1, upper + lower - ELBOW_LOCK);
+			reach.Normalize();
+			vector pole = elbow - reach * vector.Dot(elbow, reach);
+			pole.Normalize();
+			float cosine = Math.Clamp((upper * upper + distance * distance - lower * lower) / (2 * upper * distance), -1, 1);
+			vector bend = arm[3] + reach * (upper * cosine) + pole * (upper * Math.Sqrt(1 - cosine * cosine));
+			SwingAxes(hand, hand[1], hand[3] - bend);
+			hand[3] = hand[3] + grip - GRIP_CENTER.Multiply4(hand);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Moves the arm for this frame.
 	//! \param[inout] hand wanted hand matrix in character space, returns the matrix that was really reached
 	//! \param[in] elbow direction the elbow should point to, in character space

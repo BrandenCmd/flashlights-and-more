@@ -273,4 +273,47 @@ modded class SCR_GadgetManagerComponent
 
 		return false;
 	}
+
+	//------------------------------------------------------------------------------------------------
+	void BFL_AskSwingChemlight(notnull BFL_ChemlightComponent chemlight)
+	{
+		RplId id = Replication.FindItemId(chemlight);
+		if (id.IsValid())
+			Rpc(RPC_BFL_AskSwingChemlight, id);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RPC_BFL_AskSwingChemlight(RplId id)
+	{
+		RPC_BFL_DoSwingChemlight(id);
+		Rpc(RPC_BFL_DoSwingChemlight, id);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	[RplRpc(RplChannel.Reliable, RplRcver.Broadcast, RplCondition.NoOwner)]
+	protected void RPC_BFL_DoSwingChemlight(RplId id)
+	{
+		BFL_ChemlightComponent chemlight = BFL_ChemlightComponent.Cast(Replication.FindItem(id));
+		if (chemlight && GetOwner() != SCR_PlayerController.GetLocalControlledEntity())
+			chemlight.StartSwing();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	void BFL_AskThrowChemlight(notnull BFL_ChemlightComponent chemlight, vector direction)
+	{
+		RplId id = Replication.FindItemId(chemlight);
+		if (id.IsValid())
+			Rpc(RPC_BFL_AskThrowChemlight, id, direction);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RPC_BFL_AskThrowChemlight(RplId id, vector direction)
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(GetOwner());
+		BFL_ChemlightComponent chemlight = BFL_ChemlightComponent.Cast(Replication.FindItem(id));
+		if (character && chemlight && BFL_IsCarried(chemlight.GetOwner()))
+			chemlight.Throw(character, direction);
+	}
 }

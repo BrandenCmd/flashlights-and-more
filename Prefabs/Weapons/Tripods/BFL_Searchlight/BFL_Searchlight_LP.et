@@ -14,8 +14,8 @@ Turret : "{C59A611198A0B88E}Prefabs/Weapons/Tripods/BFL_Searchlight/BFL_Searchli
   }
   SCR_EditableVehicleComponent "{372AB3533EE28570}" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
-    Name "Searchlight LP"
-    Description "Low-power searchlight on a tripod, turned and tilted by one person. Range: 180 m. The HP version reaches twice as far."
+    Name "Searchlight Standard"
+    Description "Standard searchlight on a tripod, turned and tilted by one person. Range: 180 m. The High-Power version reaches twice as far."
    }
   }
  }

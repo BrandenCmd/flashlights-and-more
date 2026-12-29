@@ -3,8 +3,8 @@ GenericEntity : "{869837A66D82C62E}Prefabs/Compositions/Misc/FreeRoamBuilding/BF
  components {
   SCR_EditableEntityComponent "{15568BFA10FEAEDF}" : "{8B8F72167C615EAA}Prefabs/Editor/Components/Compositions_SCR_EditableEntityComponent.ct" {
    m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
-    Name "Searchlight HP"
-    Description "High-power searchlight on a tripod, turned and tilted by one person. Range: 360 m. The LP version reaches half as far."
+    Name "Searchlight High-Power"
+    Description "High-power searchlight on a tripod, turned and tilted by one person. Range: 360 m. The Standard version reaches half as far."
     m_Image "{6C5A371BE457C171}UI/Textures/EditorPreviews/BFL_Searchlight.edds"
     m_aAuthoredLabels + {
      FACTION_US FACTION_USSR FACTION_FIA SIZE_XS TRAIT_FORTIFICATION TRAIT_ILLUMINATION

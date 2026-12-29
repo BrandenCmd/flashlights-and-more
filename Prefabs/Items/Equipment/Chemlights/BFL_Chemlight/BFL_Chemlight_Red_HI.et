@@ -1,0 +1,61 @@
+GameEntity : "{078C6DA844EE2A2F}Prefabs/Items/Equipment/Chemlights/BFL_Chemlight/BFL_Chemlight_base.et" {
+ ID "56A4B11C0BE428DA"
+ components {
+  ParametricMaterialInstanceComponent "{BB4B35F6B217EB31}" {
+   ColorEmissive 1 0.035 0.02 1
+  }
+  InventoryItemComponent "{56A4B11C0BE428C5}" {
+   Attributes SCR_ItemAttributeCollection "{56A4B11C0BE428F0}" {
+    ItemDisplayName UIInfo "{56A4B11C0BE428F6}" {
+     Name "Chemlight (Red) High Intensity"
+     Description "6-inch red chemlight. Very bright for a short time: lights up to 11 m around it and glows for 30 minutes, fading over time. Once cracked it cannot be switched off."
+    }
+   }
+  }
+  MeshObject "{6F560FC5AF1663B0}" {
+   Materials {
+    MaterialAssignClass "{F78D01A87389BACD}" {
+     SourceMaterial "BFL_Chemlight_Green_5FAFBF9CB3AB985F"
+     AssignedMaterial "{9D04785D9DAA8C81}Assets/Items/Equipment/Chemlights/BFL_Chemlight/Data/BFL_Chemlight_Red.emat"
+    }
+   }
+  }
+  BFL_ChemlightComponent "{5CCB7273CF1318DE}" {
+   m_aFade {
+    BFL_ChemlightFade "{3A7745CBD5C12051}" {
+     m_fMinutes 0
+     m_fBrightness 1
+    }
+    BFL_ChemlightFade "{ACFD6ACD52C13694}" {
+     m_fMinutes 5
+     m_fBrightness 0.8
+    }
+    BFL_ChemlightFade "{5F120A454F11ABBB}" {
+     m_fMinutes 15
+     m_fBrightness 0.6
+    }
+    BFL_ChemlightFade "{F1A670C436EA81E3}" {
+     m_fMinutes 25
+     m_fBrightness 0.4
+    }
+    BFL_ChemlightFade "{C7C505C978886706}" {
+     m_fMinutes 30
+     m_fBrightness 0.15
+    }
+   }
+   m_vLightColor 1 0.02 0.01
+   m_fLightValue 3.822
+   m_fGlow 56
+  }
+ }
+ {
+  LightEntity {
+   ID "D64967CEC93EF0CC"
+   Color 1 0.02 0.01 1
+   LV 3.822
+   Radius 11
+   CastShadow 1
+   NearPlane 0.1
+  }
+ }
+}

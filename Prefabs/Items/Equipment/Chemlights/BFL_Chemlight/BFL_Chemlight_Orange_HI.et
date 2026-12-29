@@ -1,0 +1,57 @@
+GameEntity : "{078C6DA844EE2A2F}Prefabs/Items/Equipment/Chemlights/BFL_Chemlight/BFL_Chemlight_base.et" {
+ ID "56A4B11C0BE428DA"
+ components {
+  ParametricMaterialInstanceComponent "{BB4B35F6B217EB31}" {
+   ColorEmissive 1 0.3 0.02 1
+  }
+  InventoryItemComponent "{56A4B11C0BE428C5}" {
+   Attributes SCR_ItemAttributeCollection "{56A4B11C0BE428F0}" {
+    ItemDisplayName UIInfo "{56A4B11C0BE428F6}" {
+     Name "Chemlight (Orange) High Intensity"
+     Description "6-inch orange chemlight. Very bright for a short time: lights up to 20 m around it and glows for 5 minutes, fading over time. Once cracked it cannot be switched off."
+    }
+   }
+  }
+  MeshObject "{6F560FC5AF1663B0}" {
+   Materials {
+    MaterialAssignClass "{7F83D8F9B06318C0}" {
+     SourceMaterial "BFL_Chemlight_Green_5FAFBF9CB3AB985F"
+     AssignedMaterial "{8859D7EBB4B8FA63}Assets/Items/Equipment/Chemlights/BFL_Chemlight/Data/BFL_Chemlight_Orange.emat"
+    }
+   }
+  }
+  BFL_ChemlightComponent "{5CCB7273CF1318DE}" {
+   m_aFade {
+    BFL_ChemlightFade "{9D8806EE92E0C3DD}" {
+     m_fMinutes 0
+     m_fBrightness 1
+    }
+    BFL_ChemlightFade "{9CB9794C4244A8D1}" {
+     m_fMinutes 2
+     m_fBrightness 0.8
+    }
+    BFL_ChemlightFade "{DD344794E420983E}" {
+     m_fMinutes 4
+     m_fBrightness 0.5
+    }
+    BFL_ChemlightFade "{C22E5BB1B39B97CB}" {
+     m_fMinutes 5
+     m_fBrightness 0.15
+    }
+   }
+   m_vLightColor 1 0.27 0.02
+   m_fLightValue 6.144
+   m_fGlow 125
+  }
+ }
+ {
+  LightEntity {
+   ID "D64967CEC93EF0CC"
+   Color 1 0.27 0.02 1
+   LV 6.144
+   Radius 20
+   CastShadow 1
+   NearPlane 0.1
+  }
+ }
+}

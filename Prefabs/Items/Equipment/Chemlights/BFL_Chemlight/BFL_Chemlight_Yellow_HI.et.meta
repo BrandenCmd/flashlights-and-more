@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D49DD03E80B6D3FE}Prefabs/Items/Equipment/Chemlights/BFL_Chemlight/BFL_Chemlight_Yellow_HI.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

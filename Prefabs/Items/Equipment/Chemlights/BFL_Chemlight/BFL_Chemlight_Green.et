@@ -1,0 +1,51 @@
+GameEntity : "{078C6DA844EE2A2F}Prefabs/Items/Equipment/Chemlights/BFL_Chemlight/BFL_Chemlight_base.et" {
+ ID "56A4B11C0BE428DA"
+ components {
+  ParametricMaterialInstanceComponent "{BB4B35F6B217EB31}" {
+   ColorEmissive 0.1 1 0.06 1
+  }
+  InventoryItemComponent "{56A4B11C0BE428C5}" {
+   Attributes SCR_ItemAttributeCollection "{56A4B11C0BE428F0}" {
+    ItemDisplayName UIInfo "{56A4B11C0BE428F6}" {
+     Name "Chemlight (Green) Standard"
+     Description "6-inch green chemlight. Marks a spot: lights up to 5 m around it and glows for 12 hours, fading over time. Once cracked it cannot be switched off."
+    }
+   }
+  }
+  BFL_ChemlightComponent "{5CCB7273CF1318DE}" {
+   m_aFade {
+    BFL_ChemlightFade "{15A20189BAFF2D39}" {
+     m_fMinutes 0
+     m_fBrightness 1
+    }
+    BFL_ChemlightFade "{1F2B4F85FE1D630D}" {
+     m_fMinutes 10
+     m_fBrightness 0.45
+    }
+    BFL_ChemlightFade "{487F476015C15A38}" {
+     m_fMinutes 60
+     m_fBrightness 0.25
+    }
+    BFL_ChemlightFade "{FC77F75B6E45493F}" {
+     m_fMinutes 300
+     m_fBrightness 0.12
+    }
+    BFL_ChemlightFade "{622BF6DD661FE217}" {
+     m_fMinutes 720
+     m_fBrightness 0.05
+    }
+   }
+   m_vLightColor 0.05 1 0.1
+   m_fLightValue 1.5
+   m_fGlow 25
+  }
+ }
+ {
+  LightEntity {
+   ID "D64967CEC93EF0CC"
+   Color 0.05 1 0.1 1
+   LV 1.5
+   Radius 5
+  }
+ }
+}
