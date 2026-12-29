@@ -131,6 +131,27 @@ modded class SCR_GadgetManagerComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Whoever stands behind a searchlight switches that one with the flashlight key
+	//! \return true when a searchlight took the key press
+	protected bool BFL_ToggleOperatedSearchlight()
+	{
+		if (!BFL_SearchlightComponent.GetOperatedBy(GetOwner()))
+			return false;
+
+		Rpc(RPC_BFL_AskToggleSearchlight);
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RPC_BFL_AskToggleSearchlight()
+	{
+		BFL_SearchlightComponent searchlight = BFL_SearchlightComponent.GetOperatedBy(GetOwner());
+		if (searchlight)
+			searchlight.Toggle();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return handheld flashlight the flashlight key should act on: the one that is out, otherwise any that is carried
 	protected IEntity BFL_FindForInput()
 	{
@@ -160,6 +181,9 @@ modded class SCR_GadgetManagerComponent
 		// The handheld flashlight goes before a stock one that is clipped to the gear
 		if (GetGadgetInputAction() == EGadgetType.FLASHLIGHT)
 		{
+			if (BFL_ToggleOperatedSearchlight())
+				return;
+
 			IEntity flashlight = BFL_FindForInput();
 			if (flashlight)
 			{
@@ -193,6 +217,9 @@ modded class SCR_GadgetManagerComponent
 	//------------------------------------------------------------------------------------------------
 	override protected void ActionFlashlightToggle(float value, EActionTrigger reason)
 	{
+		if (BFL_ToggleOperatedSearchlight())
+			return;
+
 		// A flashlight that is out goes before one that is clipped to the gear
 		BFL_HandheldFlashlightComponent flashlight = BFL_GetBracedFlashlight();
 		if (!flashlight)

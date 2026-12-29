@@ -1,0 +1,84 @@
+AnimSrcGraph {
+ AnimSetTemplate "{9C82653088BE5952}Assets/Weapons/Tripods/BFL_Searchlight/workspaces/BFL_Searchlight.ast"
+ ControlTemplate AnimSrcGCT "{BA0DA560CDCF00C0}" {
+  Variables {
+   AnimSrcGCTVarFloat AimY {
+    MinValue -90
+    MaxValue 90
+   }
+   AnimSrcGCTVarFloat AimX {
+    MinValue -180
+    MaxValue 180
+   }
+   AnimSrcGCTVarFloat WeaponHeight {
+    MaxValue 200
+   }
+   AnimSrcGCTVarFloat CyclicForward {
+    MinValue -1
+    MaxValue 1
+   }
+   AnimSrcGCTVarFloat CyclicAside {
+    MinValue -5
+    MaxValue 5
+   }
+   AnimSrcGCTVarFloat AntiTorque {
+    MinValue -5
+    MaxValue 5
+   }
+  }
+  IkChains {
+   AnimSrcGCTIkChain LeftArm {
+    Joints {
+     "leftarm"
+     "leftarmtwist"
+     "leftforearm"
+     "leftforearmtwist"
+     "lefthand"
+    }
+    MiddleJoint "leftforearm"
+    ChainAxis "+y"
+   }
+   AnimSrcGCTIkChain RightArm {
+    Joints {
+     "rightarm"
+     "rightarmtwist"
+     "rightforearm"
+     "rightforearmtwist"
+     "righthand"
+    }
+    MiddleJoint "rightforearm"
+    ChainAxis "-y"
+   }
+   AnimSrcGCTIkChain LeftLeg {
+    Joints {
+     "leftleg"
+     "leftlegtwist"
+     "leftknee"
+     "leftkneetwist"
+     "leftfoot"
+    }
+    MiddleJoint "leftknee"
+   }
+   AnimSrcGCTIkChain RightLeg {
+    Joints {
+     "rightleg"
+     "rightlegtwist"
+     "rightknee"
+     "rightkneetwist"
+     "rightfoot"
+    }
+    MiddleJoint "rightknee"
+   }
+  }
+  GlobalTags {
+   "WEAPON"
+   "TURRET"
+  }
+ }
+ Debug AnimSrcGD "{C31924234F930C73}" {
+ }
+ GraphFilesResourceNames {
+  "{277010B07C7DC88E}Assets/Weapons/Tripods/BFL_Searchlight/workspaces/BFL_Searchlight.agf"
+ }
+ DefaultRunNode "MasterControl"
+}

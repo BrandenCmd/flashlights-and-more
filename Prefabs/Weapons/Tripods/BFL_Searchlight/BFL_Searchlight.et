@@ -1,0 +1,283 @@
+Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
+ ID "51ACD0965653D003"
+ components {
+  BFL_SearchlightComponent "{5DBBF8603FECAB61}" {
+  }
+  BaseLightManagerComponent "{8E44B48A513AB51A}" {
+   HighBeamTurnsOffHeadLights 0
+   LightSlots {
+    SCR_LightSlot "{7F935B92CB8F55CA}" {
+     LightType SearchLight
+     LightState 0
+     LightPositionInfo EntitySlotInfo position {
+      PivotID "light"
+      Offset 0 0 0.09
+     }
+     LightPrefab "{0CAE5A518C2F0B01}Prefabs/Weapons/Tripods/BFL_Searchlight/BFL_Searchlight_Light.et"
+     ParentSurface "SearchLight"
+     m_sLightOnEventName "SOUND_FLASHLIGHT_ON"
+     m_sLightOffEventName "SOUND_FLASHLIGHT_OFF"
+    }
+   }
+   EmissiveSurfaceSlots {
+    SCR_EmissiveLightSurfaceSlot SearchLight {
+     PivotID "light"
+     Prefab "{972C75D939A94882}Prefabs/Weapons/Tripods/BFL_Searchlight/BFL_Searchlight_Lens.et"
+     RegisterActions 1
+     RegisterDamage 1
+     RegisterLights 1
+     LightType 0x400 0
+     ConfigurationsOverride {
+      SurfaceLightConfigItem "{4FC17F7B8303F85D}" {
+       ForLightType 1024
+       Priority 1
+       EmissiveMultiplier 60
+       EmissiveColorTint 1 0.955 0.87 1
+      }
+     }
+    }
+   }
+  }
+  SoundComponent "{6C0B82F3793E05A1}" {
+   Filenames {
+    "{1ED3A632A228710C}Sounds/Items/Equipment/Flashlights/Items_Flashlights.acp" "{CE8A9EE3A07FE9AC}Sounds/Weapons/Tripods/M122/Weapons_Tripod_M122.acp"
+   }
+   DistanceManagement 0
+   IncludeInactive 1
+  }
+  MeshObject "{51ACD09C4E0B7D16}" {
+   Object "{D817DB9F83D34D16}Assets/Weapons/Tripods/BFL_Searchlight/BFL_Searchlight.xob"
+   PixelSizeScale 2
+  }
+  RigidBody "{51ACD09C423F175F}" {
+   ResponseIndex "HugeDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  ProcAnimComponent "{51ACD09DB14C45C0}" {
+   Parameters {
+    ProcAnimParams "{3BBC7FFB89CCE6C9}" {
+     ResourceName "{F41BA441BB78161D}anims/proc/turret.pap"
+     BoneNames {
+      "v_turret" "v_gun"
+     }
+     SimulationDistance 1000
+     AlwaysSimulateOwner 1
+    }
+   }
+  }
+  SCR_BaseCompartmentManagerComponent "{51ACFBB07A14CFA6}" {
+   DoorInfoList {
+    CompartmentDoorInfo "{25336629A1AC6A9C}" {
+     ContextName "default"
+     EntryPositionInfo PointInfo "{D03E32F6C7FC2C34}" {
+      PivotID "v_turret"
+      Offset 0 -0.93 -0.75
+     }
+     ExitPositionInfo PointInfo "{8DF3A7A1B0488A0D}" {
+      PivotID "v_turret"
+      Offset 0 -0.93 -0.75
+     }
+     ExitTeleportPositionInfo PointInfo "{E3054C92D2A81842}" {
+      PivotID "v_turret"
+      Offset 0 -0.93 -0.75
+     }
+     GetInTeleport 1
+     GetOutTeleport 1
+     FakeDoor 1
+    }
+   }
+   CompartmentSlots {
+    TurretCompartmentSlot TurretCompartment {
+     CompartmentAction SCR_GetInUserAction "{5086CC2CFDD3A05A}" {
+      UIInfo SCR_ActionUIInfo "{5086CC2CF6E6E730}" {
+       Name "#AR-UserAction_TurretMount"
+       m_sIconName "veh_gunner"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56664FF79DDB}" {
+      UIInfo SCR_ActionUIInfo "{509D566643F0DEA8}" {
+       Name "#AR-UserAction_TurretDismount"
+       m_sIconName "veh_gunner"
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{9D68912A0BAD67A5}" {
+      PivotID "v_turret"
+      Offset 0 -0.93 -0.5
+     }
+     ForcedFreeLook 0
+     EjectUnconsciousAndDeadCharacters 1
+     DoorInfoList {
+      0
+     }
+     AllowAiming 1
+     ProceduralSidesteppingAndHeightAdjustment 0
+    }
+   }
+  }
+  SCR_BaseHUDComponent "{51ACD09C5E194510}" {
+   InfoDisplays {
+    SCR_WeaponInfoVehicle "{5194B831C2F89FB5}" {
+     m_bIsEnabled 0
+    }
+   }
+  }
+  SCR_DestructionMultiPhaseComponent "{51ACD09C524A7924}" {
+   "Additional hit zones" {
+    SCR_VehicleHitZone Turret {
+     IgnoreExplosions 0
+     BaseDamageMultiplier 1
+     DamageReduction 1
+     "Collision multiplier" 0.8
+     "Melee multiplier" 0.1
+     "Kinetic multiplier" 0.775
+     "Fragmentation multiplier" 0.187
+     "Explosive multiplier" 0.89
+     m_pDestructionHandler SCR_DestructionBaseHandler "{5584FE5A9F48BA15}" {
+      m_iWreckDelay 250
+      m_bDeleteAfterDestroyed 1
+     }
+     m_eHitZoneGroup HULL
+    }
+   }
+   m_fBaseHealth 500
+   m_fDamageThresholdMaximum 50000
+   m_DestroySpawnObjects {
+    SCR_ParticleSpawnable "{CC9738CAC2614CB8}" {
+     m_vOffsetPosition 0 0.7 0
+     m_Particle "{66DAEB775AA8CA4C}Particles/Props/Dest_Prop_Metal_Medium.ptc"
+     m_bDirectional 0
+    }
+   }
+   m_eMaterialSoundType BREAK_METAL
+  }
+  SCR_EditableVehicleComponent "{372AB3533EE28570}" : "{DB0ABB728C324D7B}Prefabs/Editor/Components/Static_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Searchlight"
+    Description "Tripod searchlight with its battery box. One person turns and tilts it by hand."
+    Icon "{C9E7C9C9DE28F3B7}UI/Textures/Editor/EditableEntities/Vehicles/EditableEntity_Vehicle_Turret_MachineGun.edds"
+    m_Image "{6C5A371BE457C171}UI/Textures/EditorPreviews/BFL_Searchlight.edds"
+    m_aAuthoredLabels + {
+     TRAIT_UNARMED TRAIT_ILLUMINATION
+    }
+    m_aAutoLabels {
+     SIZE_S VEHICLE_TURRET
+    }
+    m_aOccupantFillCompartmentTypes {
+     TURRET
+    }
+   }
+  }
+  SCR_TurretControllerComponent "{51ACD09C61C183E4}" {
+   LimitsHoriz -180 180
+   LimitsVert -35 60
+   LimitsHorizProne -180 180
+   LimitsVertProne -35 60
+  }
+  SCR_VehicleCameraDataComponent "{51AE850D79DDB1F5}" {
+   m_fHeight 0.5
+   m_fDist_Max 5
+   m_fDist_Min 2
+   m_fDist_Desired 3
+   m_pPivot PointInfo "{695C7E99F200D471}" {
+    Offset 0 1.3 0
+   }
+  }
+  SCR_VehicleFactionAffiliationComponent "{C83EECB0F05A5298}" {
+  }
+  TagComponent "{F1B58B04A84B3CB1}" {
+   "Tag categories" 0x20 0
+  }
+  TurretComponent "{BBF2D4E422B5CB22}" {
+   components {
+    SightsComponent "{8D61DC27DA6B03BF}" {
+     SightsPosition PointInfo "{E8B844DD2D14EA74}" {
+      PivotID "eye"
+     }
+    }
+   }
+   SignalsSourceAccess SignalsSourceAccessClass "{53635CAFEE5C4D25}" {
+    signalsSuffix "Turret"
+   }
+   ProvideAimingType MainTurret
+   LimitsHoriz -180 180
+   LimitsVert -35 60
+   AimingMaxSpeed 6 6
+   AimingSpeedControls 0.1 0.1
+   ikTargets {
+    AnimationIKTargetInfo "{9449033BBF7AE86D}" {
+     BindingName "LHandIKTarget"
+     PositionInfo PointInfo "{F4AAD74E626B7D7D}" {
+      PivotID "hand_l"
+      Offset -0.022 -0.01 -0.088
+      Angles 0 -90 90
+     }
+    }
+    AnimationIKTargetInfo "{B3CBE5468F01D13A}" {
+     BindingName "RHandIKTarget"
+     PositionInfo PointInfo "{6EC8DD0AD2B7F73C}" {
+      PivotID "hand_r"
+      Offset 0.022 -0.01 -0.088
+      Angles 0 -90 -90
+     }
+    }
+   }
+   TurretSpeed 100 120
+   TurretAcceleration 300 300
+   TurretDeceleration 570 570
+   UseWeaponSights 0
+  }
+  WeaponSlotComponent "{51ACD09C6BFEEE6A}" {
+   AllowedRaise "Only raised"
+   shouldHandleObstruction 0
+   AttachType InventoryStorageSlot "{0AACE7470E421D82}" {
+    PivotID "v_gun"
+    Offset 0 0 0
+    UpdateReplicationParent 1
+   }
+   WeaponTemplate "{7E1DD1CE4D6A23F4}Prefabs/Weapons/Core/VehiclePeriscope_DummyWeapon_Base.et"
+  }
+  ActionsManagerComponent "{51ACD09C7181BA0B}" {
+   ActionContexts {
+    UserActionContext "{51ACFBB064390C6E}" {
+     Position PointInfo "{51ACFBB061993925}" {
+      PivotID "v_gun"
+      Offset 0 0.1 0
+     }
+     Radius 0.5
+    }
+   }
+   additionalActions {
+    BFL_SearchlightAction "{A2657E027AABBB53}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo SCR_ActionUIInfo "{F2E9E6D01C9B48CF}" : "{EF53580E5E98F4DF}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_LightSearch.conf" {
+     }
+     "Sort Priority" 2
+    }
+   }
+   AllowCrossHierarchy 1
+  }
+  CompartmentAnimationComponent "{5242E42C7B4B2CEE}" {
+   AnimGraph "{C6B9B6418F701B7A}Assets/Weapons/Tripods/BFL_Searchlight/workspaces/BFL_Searchlight.agr"
+   AnimInstance "{41C75FF937E05773}Assets/Weapons/Tripods/BFL_Searchlight/workspaces/BFL_Searchlight.asi"
+   AnimInjection AnimationAttachmentInfo "{5242E42C74AC2BF7}" {
+    AnimGraph "{C6B9B6418F701B7A}Assets/Weapons/Tripods/BFL_Searchlight/workspaces/BFL_Searchlight.agr"
+    AnimInstance "{E76720FCA02AB97C}Assets/Weapons/Tripods/BFL_Searchlight/workspaces/BFL_Searchlight_Player.asi"
+   }
+  }
+  BaseFlattenGrassComponent "{137CB59570D37D25}" {
+   ParametersCollection {
+    FlattenGrassParametersObject "{816C8F1F3EAC16D2}" {
+     SizeX 1.4
+     SizeZ 1.4
+     Shape "Rect"
+    }
+   }
+  }
+  RplComponent "{51ACD09DAD530767}" {
+   "Parent Node From Parent Entity" 0
+  }
+ }
+}

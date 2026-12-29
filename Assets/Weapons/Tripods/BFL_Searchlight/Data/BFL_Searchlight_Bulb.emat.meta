@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{EEEB47BD57E1CD2F}Assets/Weapons/Tripods/BFL_Searchlight/Data/BFL_Searchlight_Bulb.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

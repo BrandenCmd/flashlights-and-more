@@ -1,0 +1,8 @@
+MatPBRBasic : "{AD04B939A2C3F083}Assets/_BaseMaterials/Equipment_MatPBRBasic.emat" {
+ Color 0.86 0.88 0.91 1
+ Emissive 1 0.95 0.86 0
+ EmissiveLV -2
+ RoughnessScale 0.16
+ MetalnessScale 1
+ SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+}

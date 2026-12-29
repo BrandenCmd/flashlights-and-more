@@ -1,0 +1,13 @@
+Turret : "{C59A611198A0B88E}Prefabs/Weapons/Tripods/BFL_Searchlight/BFL_Searchlight.et" {
+ ID "51ACD0965653D003"
+ components {
+  SCR_EditableVehicleComponent "{372AB3533EE28570}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    m_sFaction "USSR"
+    m_aAuthoredLabels + {
+     FACTION_USSR
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,5 @@
+MatPBRBasic : "{AD04B939A2C3F083}Assets/_BaseMaterials/Equipment_MatPBRBasic.emat" {
+ SurfaceProperties "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+ BCRMap "{62C6AB6556E2DBE0}Assets/Weapons/Tripods/BFL_Searchlight/Data/BFL_Searchlight_BCR.edds"
+ NMOMap "{70295DD32CA86A80}Assets/Weapons/Tripods/BFL_Searchlight/Data/BFL_Searchlight_NMO.edds"
+}

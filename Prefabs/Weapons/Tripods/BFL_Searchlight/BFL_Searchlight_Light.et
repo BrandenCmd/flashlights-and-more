@@ -1,0 +1,19 @@
+LightEntity : "{354FD1DA18DA9383}Prefabs/Vehicles/Core/Lights/VehicleLight_Searchlight_Base.et" {
+ ID "514ED7499ABC27FE"
+ Color 1 0.955 0.87 1
+ LV 13
+ ProjectionMap "{A9D2FB4F654F1111}Assets/Weapons/Tripods/BFL_Searchlight/Data/BFL_Searchlight_Beam.edds"
+ ClipEV -10
+ Radius 250
+ SpotAngle 124
+ SpotAngleAttenuation 0
+ DistanceAttenuation 1
+ NearPlane 0.2
+ CastShadow 1
+ Dynamic 1
+ Visualization Disabled
+ VolLightOffset 0.1
+ VolLightScale 0.2
+ VolLightIntensity 0.02
+ LensFlareScale 1.5
+}

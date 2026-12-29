@@ -1,0 +1,15 @@
+AnimSetTemplateSource {
+ Groups {
+  AnimSetTemplateSource_AnimationGroup "{935414EEE1E09366}" {
+   Name "Operator"
+   Animations {
+    "Stand"
+    "StepL"
+    "StepR"
+   }
+   Columns {
+    "Erc"
+   }
+  }
+ }
+}

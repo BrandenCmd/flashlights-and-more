@@ -1,0 +1,14 @@
+AnimSetInstanceSource "{49D095F033CFCE91}" {
+ Template "{9C82653088BE5952}Assets/Weapons/Tripods/BFL_Searchlight/workspaces/BFL_Searchlight.ast"
+ Lines {
+  AnimSetInstanceSource_Line "Operator.Erc.Stand" {
+   Resource "{07A0304E8F558972}anims/anm/player/locomotion/unarmed/IdleTurns/p_erc_turn_0_low.anm"
+  }
+  AnimSetInstanceSource_Line "Operator.Erc.StepL" {
+   Resource "{4E512FE6CD316BD8}anims/anm/player/locomotion/unarmed/p_erc_walkFL.anm"
+  }
+  AnimSetInstanceSource_Line "Operator.Erc.StepR" {
+   Resource "{BF5A17B2BE6E5E34}anims/anm/player/locomotion/unarmed/p_erc_walkFR.anm"
+  }
+ }
+}

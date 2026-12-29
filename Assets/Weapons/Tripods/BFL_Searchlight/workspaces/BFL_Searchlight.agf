@@ -1,0 +1,193 @@
+AnimSrcGraphFile {
+ Sheets {
+  AnimSrcGraphSheet Master {
+   Nodes {
+    AnimSrcNodePose StandPose {
+     EditorPos 0 10
+     Source "Operator.Stand"
+     Time "0.0"
+    }
+    AnimSrcNodeSource StepLAnim {
+     EditorPos -4 11
+     Source "Operator.StepL"
+     Looptype Loop
+    }
+    AnimSrcNodeTimeScale StepLScale {
+     EditorPos -4 9
+     Child "StepLAnim"
+     TimeExpr "clamp(abs(CyclicForward) * 2.7, 0.4, 1.3)"
+     TimeStorage "Real Time"
+    }
+    AnimSrcNodeSource StepRAnim {
+     EditorPos 4 11
+     Source "Operator.StepR"
+     Looptype Loop
+    }
+    AnimSrcNodeTimeScale StepRScale {
+     EditorPos 4 9
+     Child "StepRAnim"
+     TimeExpr "clamp(abs(CyclicForward) / 1.1, 0.4, 1.3)"
+     TimeStorage "Real Time"
+    }
+    AnimSrcNodeStateMachine StepSM {
+     EditorPos 0 7
+     states {
+      AnimSrcNodeState Stand {
+       EditorPos 0 8
+       Child "StandPose"
+      }
+      AnimSrcNodeState StepL {
+       EditorPos -4 8
+       Child "StepLScale"
+       TimeStorage "Real Time"
+      }
+      AnimSrcNodeState StepR {
+       EditorPos 4 8
+       Child "StepRScale"
+       TimeStorage "Real Time"
+      }
+     }
+     transitions {
+      AnimSrcNodeTransition "{C7E9E5A7955DA9C3}" {
+       FromState "Stand"
+       ToState "StepR"
+       Duration "0.25"
+       Condition "CyclicForward > 0.04"
+      }
+      AnimSrcNodeTransition "{7ADDEBE79BD20FAC}" {
+       FromState "StepR"
+       ToState "Stand"
+       Duration "0.25"
+       Condition "CyclicForward < 0.017"
+      }
+      AnimSrcNodeTransition "{6F833D6E732FC668}" {
+       FromState "Stand"
+       ToState "StepL"
+       Duration "0.25"
+       Condition "CyclicForward < -0.04"
+      }
+      AnimSrcNodeTransition "{35B99BD1C7A4BC60}" {
+       FromState "StepL"
+       ToState "Stand"
+       Duration "0.25"
+       Condition "CyclicForward > -0.017"
+      }
+     }
+    }
+    AnimSrcNodeGroupSelect OperatorG {
+     EditorPos 0 5
+     Child "StepSM"
+     Group "Operator"
+     Column "Erc"
+    }
+    AnimSrcNodeIK2Target FeetTargets {
+     EditorPos 0 4.8
+     Child "OperatorG"
+     Chains {
+      AnimSrcIkTargetBinding "{20EA0EE60722E5FC}" {
+       IkTarget "LFootIKTarget"
+       IkChain "LeftLeg"
+      }
+      AnimSrcIkTargetBinding "{DA530916E74238C7}" {
+       IkTarget "RFootIKTarget"
+       IkChain "RightLeg"
+      }
+     }
+    }
+    AnimSrcNodeProcTransform Ground {
+     EditorPos 0 4.6
+     Child "FeetTargets"
+     Expression "1"
+     Bones {
+      AnimSrcNodeProcTrBoneItem "{1CF71AB950B7AB89}" {
+       Operation Translate
+       Axis Y
+       Amount "min(CyclicAside, AntiTorque)"
+       Space Model
+       Bone "Hips"
+      }
+     }
+     IkTargets {
+      AnimSrcNodeProcTrIkTargetItem "{B7F21E829DD68E63}" {
+       Operation Translate
+       Axis Y
+       Amount "CyclicAside"
+       Space Model
+       IkTarget "LFootIKTarget"
+      }
+      AnimSrcNodeProcTrIkTargetItem "{84F5F893A006B2FE}" {
+       Operation Translate
+       Axis Y
+       Amount "AntiTorque"
+       Space Model
+       IkTarget "RFootIKTarget"
+      }
+     }
+    }
+    AnimSrcNodeIK2 FeetIK {
+     EditorPos 0 4.4
+     Child "Ground"
+     Chains {
+      AnimSrcIkBinding "{426510D405C66BC5}" {
+       IkTarget "LFootIKTarget"
+       IkChain "LeftLeg"
+      }
+      AnimSrcIkBinding "{4332825DB7B82F17}" {
+       IkTarget "RFootIKTarget"
+       IkChain "RightLeg"
+      }
+     }
+     Solver AnimSrcNodeIK2TwoBoneSolver "{4F0920044DE9D566}" {
+     }
+     Version 1
+    }
+    AnimSrcNodeProcTransform LookPitch {
+     EditorPos 0 4
+     Child "FeetIK"
+     Expression "rad(clamp(AimY, -30, 40))"
+     Bones {
+      AnimSrcNodeProcTrBoneItem "{D8B4FDACF2483A2A}" {
+       Operation Rotate
+       Axis X
+       Amount "0.1"
+       Space Model
+       Bone "spine3"
+      }
+      AnimSrcNodeProcTrBoneItem "{A83599A92C44314A}" {
+       Operation Rotate
+       Axis X
+       Amount "0.3"
+       Space Model
+       Bone "neck1"
+      }
+      AnimSrcNodeProcTrBoneItem "{8B71343D9CA688C3}" {
+       Operation Rotate
+       Axis X
+       Amount "0.4"
+       Space Model
+       Bone "head"
+      }
+     }
+    }
+    AnimSrcNodeIK2 MasterControl {
+     EditorPos 0 1
+     Child "LookPitch"
+     Chains {
+      AnimSrcIkBinding "{CBFB83C93D8A441C}" {
+       IkTarget "LHandIKTarget"
+       IkChain "LeftArm"
+      }
+      AnimSrcIkBinding "{8B03B85E8BF569E7}" {
+       IkTarget "RHandIKTarget"
+       IkChain "RightArm"
+      }
+     }
+     Solver AnimSrcNodeIK2TwoBoneSolver "{8EE493F6C79CBB0B}" {
+      SnapRotation 1
+     }
+     Version 1
+    }
+   }
+  }
+ }
+}
