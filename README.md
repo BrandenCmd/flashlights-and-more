@@ -8,7 +8,7 @@ It is held in the hand, never clipped to the character.
 
 - **Two ways to hold it.** On its own, the flashlight is raised beside the head. With a pistol out, it is held in a crossed-wrist stance and the pistol can still be aimed and fired.
 - **Follows the pistol.** The stance works while aiming down the sights and when the pistol is lowered. When the pistol is fully lowered, the light moves up beside the head.
-- **Stronger than the stock flashlights.** The light reaches 105 m instead of 40 m.
+- **Stronger than the stock flashlights.** The light reaches 90 m instead of 40 m.
 - **Beam like a real flashlight.** A small bright centre of about 6° fades quickly into a wide, dim spill of about 64°. The spill is a little brighter than in real life, so you can see around you.
 - **Stays lit when dropped.** If the holder dies with the light on, it falls to the ground and keeps shining until someone picks it up.
 - **Own model and textures.**
@@ -31,7 +31,7 @@ If you also carry a stock flashlight, the handheld one is used first.
 A lamp on a tripod with a battery box, crewed by one person like an emplacement.
 
 - **Turns all the way round.** The operator holds both handles, walks around the tripod with the lamp, and can tilt it from 35° down to 60° up.
-- **Reaches 420 m.** The beam is narrow, as on a real searchlight: a bright centre of 4 to 5° with a weak spill around it.
+- **Reaches 360 m.** The beam is narrow, as on a real searchlight: a bright centre of 4 to 5° with very little light around it, about 0.5% of the brightness of the centre.
 - **Easy to switch.** Whoever operates it uses the flashlight key (`L`, or D-pad up). Anyone standing next to it can use the action on the lamp.
 - **Can be destroyed.** It breaks when it takes enough damage.
 

@@ -2,8 +2,8 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
  ID "51ACD0965653D003"
  components {
   BFL_SearchlightComponent "{5DBBF8603FECAB61}" {
-   m_fRange 420
-   m_fLightValue 14.5
+   m_fRange 360
+   m_fLightValue 14.05
    m_fConeAngle 72
    m_sFarLight "{936B7D2371799CB5}Prefabs/Weapons/Tripods/BFL_Searchlight/BFL_Searchlight_FarLight.et"
   }

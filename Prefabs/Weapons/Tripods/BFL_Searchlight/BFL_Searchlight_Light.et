@@ -1,10 +1,10 @@
 LightEntity : "{354FD1DA18DA9383}Prefabs/Vehicles/Core/Lights/VehicleLight_Searchlight_Base.et" {
  ID "514ED7499ABC27FE"
  Color 1 0.955 0.87 1
- LV 14.5
+ LV 14.05
  ProjectionMap "{A9D2FB4F654F1111}Assets/Weapons/Tripods/BFL_Searchlight/Data/BFL_Searchlight_Beam.edds"
  ClipEV -10
- Radius 420
+ Radius 360
  SpotAngle 72
  SpotAngleAttenuation 0
  DistanceAttenuation 1

@@ -26,10 +26,10 @@ class BFL_SearchlightComponent : ScriptComponent
 	protected static const float FAR_STEP = 10;
 	protected static const float BLOCKED_CHECK_INTERVAL = 0.25;
 
-	[Attribute("420", UIWidgets.EditBox, "Length of the beam in metres")]
+	[Attribute("360", UIWidgets.EditBox, "Length of the beam in metres")]
 	protected float m_fRange;
 
-	[Attribute("14.5", UIWidgets.EditBox, "LV of the lamp's light, used to match the second light")]
+	[Attribute("14.05", UIWidgets.EditBox, "LV of the lamp's light, used to match the second light")]
 	protected float m_fLightValue;
 
 	[Attribute("72", UIWidgets.EditBox, "Cone angle of the lamp's light, used to match the second light")]

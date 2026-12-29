@@ -65,7 +65,7 @@ GameEntity : "{5C848F741AE1CE15}Prefabs/Items/Core/ItemGameEntity_base.et" {
     SCR_LenseColor "{5135EC267B3449C6}" {
      m_sDescription "White"
      m_vLenseColor 1 0.955 0.87
-     m_fLightValue 11.8
+     m_fLightValue 11.35
     }
    }
   }
@@ -143,13 +143,15 @@ GameEntity : "{5C848F741AE1CE15}Prefabs/Items/Core/ItemGameEntity_base.et" {
    coords 0 0.158 0
    angleX 90
    Color 1 0.955 0.87 1
-   LV 11.8
+   LV 11.35
    ProjectionMap "{B4D679DF31132F69}Assets/Items/Equipment/Flashlights/BFL_Flashlight/Data/BFL_Flashlight_Beam.edds"
    ClipEV -10
    Enabled 0
    Type Spot
-   Radius 105
+   Radius 90
    SpotAngle 72
+   SpotAngleAttenuation 0
+   DistanceAttenuation 1
    Dynamic 1
    Visualization Disabled
    VolLightOffset 0.01
