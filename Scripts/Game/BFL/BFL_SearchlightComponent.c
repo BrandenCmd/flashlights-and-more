@@ -17,6 +17,35 @@ class BFL_SearchlightComponent : ScriptComponent
 	protected static const float MAX_STEP_UP = 0.3;
 	protected static const float MAX_STEP_DOWN = 0.4;
 
+	// The engine fades a light out when its radius plus its distance to the camera is between about 450 m and 500 m.
+	// So every machine shortens the lamp's light to what its own camera can get, and lights the rest of the beam
+	// with a second light that starts further along the beam.
+	protected static const float MAX_LIGHT_REACH = 450;
+	protected static const float MIN_LIGHT_RADIUS = 30;
+	protected static const float MIN_FAR_RADIUS = 60;
+	protected static const float FAR_STEP = 10;
+	protected static const float BLOCKED_CHECK_INTERVAL = 0.25;
+
+	[Attribute("420", UIWidgets.EditBox, "Length of the beam in metres")]
+	protected float m_fRange;
+
+	[Attribute("14.5", UIWidgets.EditBox, "LV of the lamp's light, used to match the second light")]
+	protected float m_fLightValue;
+
+	[Attribute("72", UIWidgets.EditBox, "Cone angle of the lamp's light, used to match the second light")]
+	protected float m_fConeAngle;
+
+	[Attribute("", UIWidgets.ResourceNamePicker, "Light for the far part of the beam", "et")]
+	protected ResourceName m_sFarLight;
+
+	protected LightEntity m_Light;
+	protected LightEntity m_FarLight;
+	protected float m_fLightRadius;
+	protected float m_fFarStart = -1;
+	protected float m_fFarRadius;
+	protected float m_fBlockedCheck;
+	protected bool m_bFarBlocked;
+
 	protected BaseLightManagerComponent m_LightManager;
 	protected BaseCompartmentSlot m_Compartment;
 	protected ChimeraCharacter m_Operator;
@@ -119,6 +148,147 @@ class BFL_SearchlightComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	protected LightEntity FindLight(IEntity owner)
+	{
+		IEntity child = owner.GetChildren();
+		while (child)
+		{
+			LightEntity light = LightEntity.Cast(child);
+			if (light)
+				return light;
+
+			child = child.GetSibling();
+		}
+
+		return null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! People do not count, they only cover a small part of the beam
+	protected bool FilterBlocking(notnull IEntity entity)
+	{
+		return !ChimeraCharacter.Cast(entity);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected bool IsBeamBlocked(IEntity owner, vector from, vector to)
+	{
+		array<IEntity> exclude = {owner};
+		TraceParam trace = new TraceParam();
+		trace.Start = from;
+		trace.End = to;
+		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
+		trace.LayerMask = EPhysicsLayerPresets.Projectile;
+		trace.ExcludeArray = exclude;
+		return owner.GetWorld().TraceMove(trace, FilterBlocking) < 1;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void HideFarLight()
+	{
+		m_fFarStart = -1;
+		m_fBlockedCheck = 0;
+		if (m_FarLight && m_FarLight.IsEnabled())
+			m_FarLight.SetEnabled(false);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Fits the beam to the camera of this machine
+	protected void UpdateBeam(IEntity owner, float timeSlice)
+	{
+		if (!m_Light)
+			m_Light = FindLight(owner);
+
+		if (!m_Light || !IsLit())
+		{
+			HideFarLight();
+			return;
+		}
+
+		vector lamp[4], camera[4];
+		m_Light.GetWorldTransform(lamp);
+		owner.GetWorld().GetCurrentCamera(camera);
+
+		float radius = Math.Clamp(MAX_LIGHT_REACH - vector.Distance(camera[3], lamp[3]), MIN_LIGHT_RADIUS, Math.Min(m_fRange, MAX_LIGHT_REACH));
+		if (Math.AbsFloat(radius - m_fLightRadius) > 2)
+		{
+			m_fLightRadius = radius;
+			m_Light.SetRadius(radius);
+		}
+
+		// Close to the lamp its own light does it all
+		if (radius > MAX_LIGHT_REACH - 50)
+		{
+			HideFarLight();
+			return;
+		}
+
+		// First start point from which the far light reaches the end of the beam and is still drawn for this camera
+		float first = radius * 0.7;
+		float start = first;
+		while (start < m_fRange - MIN_FAR_RADIUS && vector.Distance(camera[3], lamp[3] + lamp[2] * start) + m_fRange - start > MAX_LIGHT_REACH)
+		{
+			start += FAR_STEP;
+		}
+
+		float farRadius = m_fRange - start;
+		if (farRadius <= MIN_FAR_RADIUS)
+		{
+			start = first;
+			farRadius = MAX_LIGHT_REACH - vector.Distance(camera[3], lamp[3] + lamp[2] * start);
+		}
+
+		if (farRadius < MIN_FAR_RADIUS)
+		{
+			HideFarLight();
+			return;
+		}
+
+		m_fBlockedCheck -= timeSlice;
+		if (m_fBlockedCheck <= 0)
+		{
+			m_fBlockedCheck = BLOCKED_CHECK_INTERVAL;
+			m_bFarBlocked = IsBeamBlocked(owner, lamp[3] + lamp[2] * 0.3, lamp[3] + lamp[2] * start);
+		}
+
+		if (m_bFarBlocked)
+		{
+			if (m_FarLight && m_FarLight.IsEnabled())
+				m_FarLight.SetEnabled(false);
+
+			return;
+		}
+
+		vector mat[4] = lamp;
+		mat[3] = lamp[3] + lamp[2] * start;
+		if (!m_FarLight)
+		{
+			EntitySpawnParams params = new EntitySpawnParams();
+			params.TransformMode = ETransformMode.WORLD;
+			params.Transform = mat;
+			m_FarLight = LightEntity.Cast(GetGame().SpawnEntityPrefabLocal(Resource.Load(m_sFarLight), owner.GetWorld(), params));
+			if (!m_FarLight)
+				return;
+		}
+
+		m_FarLight.SetWorldTransform(mat);
+		if (Math.AbsFloat(start - m_fFarStart) > 2 || Math.AbsFloat(farRadius - m_fFarRadius) > 2)
+		{
+			// As wide and as bright as the real beam in the middle of the part it lights
+			float middle = start + farRadius * 0.5;
+			float widening = middle / (farRadius * 0.5);
+			m_FarLight.SetConeAngle(2 * Math.RAD2DEG * Math.Atan2(Math.Tan(m_fConeAngle * 0.5 * Math.DEG2RAD) * widening, 1));
+			m_FarLight.SetRadius(farRadius);
+			m_FarLight.SetColor(new Color(1, 0.955, 0.87, 1), m_fLightValue - Math.Log2(middle));
+			m_fFarStart = start;
+			m_fFarRadius = farRadius;
+		}
+
+		if (!m_FarLight.IsEnabled())
+			m_FarLight.SetEnabled(true);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override void EOnFrame(IEntity owner, float timeSlice)
 	{
 		ChimeraCharacter occupant;
@@ -140,6 +310,17 @@ class BFL_SearchlightComponent : ScriptComponent
 
 		if (m_Operator)
 			UpdateOperator(owner, timeSlice);
+
+		UpdateBeam(owner, timeSlice);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void OnDelete(IEntity owner)
+	{
+		if (m_FarLight)
+			delete m_FarLight;
+
+		super.OnDelete(owner);
 	}
 
 	//------------------------------------------------------------------------------------------------
