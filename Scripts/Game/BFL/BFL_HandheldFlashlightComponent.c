@@ -196,6 +196,11 @@ class BFL_HandheldFlashlightComponent : SCR_FlashlightComponent
 		if (m_bLitWhenOut)
 			return;
 
+		// Switched off by hand, so it stays off the next time it is taken out. Being put away lit also ends up here.
+		bool putAway = m_bActivated && (m_iMode == EGadgetMode.IN_STORAGE || m_iMode == EGadgetMode.ON_GROUND);
+		if (!state && !putAway)
+			m_bLastLightState = false;
+
 		super.OnToggleActive(state);
 
 		if (m_bBraced)
