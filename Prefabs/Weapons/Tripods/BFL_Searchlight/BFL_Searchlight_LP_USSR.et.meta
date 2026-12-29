@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B8834C91A7A351E7}Prefabs/Weapons/Tripods/BFL_Searchlight/BFL_Searchlight_LP_USSR.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

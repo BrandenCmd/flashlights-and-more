@@ -216,8 +216,8 @@ class BFL_SearchlightComponent : ScriptComponent
 			m_Light.SetRadius(radius);
 		}
 
-		// Close to the lamp its own light does it all
-		if (radius > MAX_LIGHT_REACH - 50)
+		// Close to the lamp its own light reaches the end of the beam
+		if (radius > Math.Min(m_fRange, MAX_LIGHT_REACH - 40) - 10)
 		{
 			HideFarLight();
 			return;

@@ -1,0 +1,33 @@
+GenericEntity : "{6E9190BC2713551D}Prefabs/Compositions/Slotted/BuildableComposition_Base.et" {
+ ID "5282DCB5DFC8538F"
+ components {
+  RigidBody "{5E96A067A67C5029}" {
+   Geometries {
+    PhysicsBoxGeometry UserAction {
+     Extents 1.2 1.5 1.2
+    }
+   }
+  }
+  ActionsManagerComponent "{5D66ED1096104FD8}" {
+   additionalActions {
+    SCR_CampaignBuildingDisassemblyUserAction "{66F87AAA0DDFF5C3}" {
+     VisibilityRange 5
+    }
+   }
+  }
+  Hierarchy "{618D9469CD998A61}" {
+   Enabled 1
+  }
+ }
+ {
+  Turret : "{68F4B815EF2BC441}Prefabs/Weapons/Tripods/BFL_Searchlight/BFL_Searchlight_LP.et" {
+   ID "FEE47FCA523C4C85"
+   components {
+    RplComponent "{51ACD09DAD530767}" {
+     "Parent Node From Parent Entity" 1
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}

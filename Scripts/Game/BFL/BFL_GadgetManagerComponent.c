@@ -8,6 +8,7 @@ modded class SCR_GadgetManagerComponent
 	protected bool m_bBFL_BracedLit;
 
 	protected BFL_HandheldFlashlightComponent m_BFL_Display;
+	protected ResourceName m_sBFL_ShownDisplay;
 
 	//------------------------------------------------------------------------------------------------
 	//! Call on the server
@@ -46,6 +47,13 @@ modded class SCR_GadgetManagerComponent
 			return;
 		}
 
+		// Changed straight from one kind of flashlight to another
+		if (m_BFL_Display && m_sBFL_ShownDisplay != m_sBFL_BracedDisplay)
+		{
+			m_BFL_Display.StopDisplay();
+			m_BFL_Display = null;
+		}
+
 		if (!m_BFL_Display)
 		{
 			EntitySpawnParams params = new EntitySpawnParams();
@@ -62,6 +70,7 @@ modded class SCR_GadgetManagerComponent
 				return;
 			}
 
+			m_sBFL_ShownDisplay = m_sBFL_BracedDisplay;
 			character.AddChild(display, -1);
 			m_BFL_Display.StartDisplay(character);
 		}

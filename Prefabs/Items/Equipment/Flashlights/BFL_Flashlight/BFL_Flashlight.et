@@ -8,8 +8,8 @@ GameEntity : "{5C848F741AE1CE15}Prefabs/Items/Core/ItemGameEntity_base.et" {
   InventoryItemComponent "{56A4B11C0BE428C5}" {
    Attributes SCR_ItemAttributeCollection "{56A4B11C0BE428F0}" {
     ItemDisplayName UIInfo "{56A4B11C0BE428F6}" {
-     Name "High-Power Flashlight"
-     Description "Long-body aluminium flashlight with a deep reflector. Throws a wide, far-reaching white beam."
+     Name "Flashlight HP"
+     Description "High-power handheld flashlight. Range: 90 m. The LP version reaches half as far."
      Icon "{5C2146661B83B7DB}UI/Textures/QuickMenu/Icons/flashlight_MX991U.edds"
     }
     ItemPhysAttributes ItemPhysicalAttributes "{56A4B11C0BE428FB}" {

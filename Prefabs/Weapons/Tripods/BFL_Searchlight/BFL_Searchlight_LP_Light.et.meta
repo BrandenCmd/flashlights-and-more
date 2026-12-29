@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{202E89ED32B94A40}Prefabs/Weapons/Tripods/BFL_Searchlight/BFL_Searchlight_LP_Light.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

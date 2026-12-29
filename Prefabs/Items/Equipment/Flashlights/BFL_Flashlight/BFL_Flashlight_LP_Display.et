@@ -1,0 +1,19 @@
+GameEntity : "{59AF4D40B94124A1}Prefabs/Items/Equipment/Flashlights/BFL_Flashlight/BFL_Flashlight_Display.et" {
+ ID "73B0E72ED16EBA32"
+ components {
+  BFL_HandheldFlashlightComponent "{4DFB34B298125D62}" {
+   m_aLenseArray {
+    SCR_LenseColor "{5135EC267B3449C6}" {
+     m_fLightValue 10.35
+    }
+   }
+  }
+ }
+ {
+  LightEntity {
+   ID "7DD0F2A0B64CC1A3"
+   LV 10.35
+   Radius 45
+  }
+ }
+}

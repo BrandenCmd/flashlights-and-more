@@ -1,0 +1,45 @@
+GenericEntity : "{6F610A98E6514F9A}Prefabs/Compositions/Misc/FreeRoamBuilding/BFL_Emplacement_Searchlight_LP.et" {
+ ID "5282DCB5DFC8538F"
+ components {
+  SCR_EditableEntityComponent "{15568BFA10FEAEDF}" : "{8B8F72167C615EAA}Prefabs/Editor/Components/Compositions_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Searchlight LP"
+    Description "Low-power searchlight on a tripod, turned and tilted by one person. Range: 180 m. The HP version reaches twice as far."
+    m_Image "{6C5A371BE457C171}UI/Textures/EditorPreviews/BFL_Searchlight.edds"
+    m_aAuthoredLabels + {
+     FACTION_US FACTION_USSR FACTION_FIA SIZE_XS TRAIT_FORTIFICATION TRAIT_ILLUMINATION
+    }
+    m_EntityBudgetCost {
+     SCR_EntityBudgetValue "{3C3C6B1615D551B1}" {
+      m_BudgetType CAMPAIGN
+      m_Value 50
+     }
+    }
+    m_EntityChildrenBudgetCost {
+     SCR_EntityBudgetValue "{14A27C591093F25A}" {
+      m_BudgetType VEHICLES
+      m_Value 1
+     }
+    }
+   }
+   m_Flags 131331
+  }
+  SCR_EditorLinkComponent "{F9B7A80E09990475}" {
+   m_bRandomizeVariants 0
+   m_aEntries {
+    SCR_EditorLinkEntry "{6A8C612FBDF34D8A}" {
+     m_Prefab "{68F4B815EF2BC441}Prefabs/Weapons/Tripods/BFL_Searchlight/BFL_Searchlight_LP.et"
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+   }
+  }
+ }
+ {
+  Turret {
+   ID "FEE47FCA523C4C85"
+   Flags 0x100000 0x3
+  }
+ }
+}

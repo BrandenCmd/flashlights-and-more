@@ -1,0 +1,22 @@
+Turret : "{C59A611198A0B88E}Prefabs/Weapons/Tripods/BFL_Searchlight/BFL_Searchlight.et" {
+ ID "51ACD0965653D003"
+ components {
+  BFL_SearchlightComponent "{5DBBF8603FECAB61}" {
+   m_fRange 180
+   m_fLightValue 13.05
+  }
+  BaseLightManagerComponent "{8E44B48A513AB51A}" {
+   LightSlots {
+    SCR_LightSlot "{7F935B92CB8F55CA}" {
+     LightPrefab "{202E89ED32B94A40}Prefabs/Weapons/Tripods/BFL_Searchlight/BFL_Searchlight_LP_Light.et"
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{372AB3533EE28570}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Searchlight LP"
+    Description "Low-power searchlight on a tripod, turned and tilted by one person. Range: 180 m. The HP version reaches twice as far."
+   }
+  }
+ }
+}
