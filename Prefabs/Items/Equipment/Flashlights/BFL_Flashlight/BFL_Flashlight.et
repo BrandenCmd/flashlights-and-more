@@ -148,7 +148,7 @@ GameEntity : "{5C848F741AE1CE15}Prefabs/Items/Core/ItemGameEntity_base.et" {
    ClipEV -10
    Enabled 0
    Type Spot
-   Radius 150
+   Radius 80
    SpotAngle 115
    Dynamic 1
    Visualization Disabled

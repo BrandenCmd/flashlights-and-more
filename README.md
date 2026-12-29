@@ -6,7 +6,7 @@ A bright handheld flashlight for Arma Reforger that you aim where you look. It i
 
 - **Two ways to hold it.** On its own, the flashlight is raised beside the head. With a pistol out, it is held in a crossed-wrist stance and the pistol can still be aimed and fired.
 - **Follows the pistol.** The stance works while aiming down the sights and when the pistol is lowered. When the pistol is fully lowered, the light moves up beside the head.
-- **Stronger than the stock flashlights.** The light reaches 150 m instead of 40 m, with a wider and brighter beam.
+- **Stronger than the stock flashlights.** The light reaches 80 m instead of 40 m, with a wider and brighter beam.
 - **Stays lit when dropped.** If the holder dies with the light on, it falls to the ground and keeps shining until someone picks it up.
 - **Own model and textures.**
 
