@@ -1,6 +1,6 @@
 # Flashlights & More
 
-Lights for Arma Reforger: a bright handheld flashlight that you aim where you look, a crewed searchlight on a tripod, and 6-inch chemlights to crack and throw. The flashlight and the searchlight each come in a High-Power and a Standard version.
+Lights for Arma Reforger: a bright handheld flashlight that you aim where you look, a crewed searchlight on a tripod, 6-inch chemlights to crack and throw, a red road flare, and an M49A1 trip flare with a wire. The flashlight and the searchlight each come in a High-Power and a Standard version.
 
 ## Which light to pick
 
@@ -12,6 +12,8 @@ Lights for Arma Reforger: a bright handheld flashlight that you aim where you lo
 | **Searchlight Standard** | 180 m | Crewed tripod | 50 supplies | Checkpoints and small bases |
 | **Chemlight Standard** | 3 to 5 m around it | Held, thrown or dropped | 1 supply | Marking a spot for hours |
 | **Chemlight High Intensity** | 11 to 20 m around it | Held, thrown or dropped | 2 supplies | Lighting a room or a landing spot for minutes |
+| **Road Flare** | 20 m around it | Held, thrown or dropped | 2 supplies | Signals and roadblocks, for 15 minutes |
+| **M49A1 Trip Flare** | 300 m around it | Set up with a wire | 5 supplies | Showing who comes in, for 1 minute |
 
 The Standard versions of the flashlight and searchlight are separate items. They reach half as far as the High-Power versions and have half the brightness. The models, beam shapes, stances and controls are the same. The description of each light in the game also states its range.
 
@@ -84,17 +86,53 @@ Take a chemlight in the hand from the inventory or a quick slot. The game shows 
 
 A throw goes where you look, about 15 m on level ground.
 
+## Road Flare
+
+A red signal flare, 30 cm long, that burns for 15 minutes with an open flame, pale smoke, a few sparks and a hiss. It flickers, and lights up 20 m around it.
+
+- **Cannot be switched off or put away.** A burning flare that goes into a pocket falls to the ground after about 2 seconds.
+- **Goes out under water.**
+- **Can be picked up while it burns.** Take it into the hand with the equip action.
+
+It is in the US, USSR and FIA arsenals under equipment and costs 2 supplies.
+
+## M49A1 Trip Flare
+
+A US surface trip flare on a stake, with up to 15 m of wire. When something walks into the wire, it burns for 1 minute with a very bright, yellowish white light and thick white smoke. It lights up 300 m around it and casts shadows.
+
+1. Take it in the hand, aim at the ground, a wall or a tree close to you, and press the key. This ties the far end of the wire.
+2. Walk to the other side and press the key again to set up the flare. A see-through preview shows where it goes. It turns yellow when the wire is too long or something is in its way.
+
+- **It takes 3 seconds to arm.** Whoever still touches the wire at that moment can step away without setting it off.
+- **Friend or foe.** Players, soldiers run by the game and vehicles all set it off. So does a bullet that hits the flare.
+- **Can be avoided.** On the ground, the wire is about 40 cm high. You can crawl below it.
+- **Can be taken down.** Hold the action on the flare for 2 seconds to get it back unused. Once it has burned it is used up.
+- **Does no damage.** It only gives light.
+
+If you walk more than 22 m away after tying the wire, or drop the flare, the wire comes loose and you start again.
+
+It is in the US and FIA arsenals under equipment and costs 5 supplies. The USSR has none, because it used a different device.
+
+### Controls of both flares
+
+| Action | Keyboard | Gamepad |
+| --- | --- | --- |
+| Light the road flare, then throw it | `R` | Right trigger |
+| Tie the wire, then set up the trip flare | `R` | Right trigger |
+| Put it away | Left mouse button | `Y` |
+
 ## Good to know
 
 - A chemlight that still glows stays on the ground for up to 2 hours, then the game cleans it up like other dropped items.
-- After a server restart or in a loaded save, chemlights are unused again.
+- After a server restart or in a loaded save, chemlights and flares are unused again, and trip flares have to be set up again.
 - There are no infrared chemlights, because the base game has no night vision to see them with.
 
 - While lying down with a pistol, the flashlight uses the raised hold.
 - The flashlight cannot be held together with a pistol inside a vehicle, or while climbing or swimming.
 - All of the lights get dimmer towards the end of their range.
 - The game does not draw a light that reaches more than about 500 m from your camera. If you stand further along a searchlight's beam, the mod therefore draws the far part with a second light on your PC. It leaves the far part out when something blocks the beam before it.
-- Multiplayer was tested with two players on a hosted game, and with one player on a dedicated server. The chemlights were tested with one player on a dedicated server, together with soldiers run by the server.
+- For the same reason, the lit area around a trip flare gets smaller when you are more than 150 m away from it. From beyond about 420 m you see only the 30 m around it lit.
+- Multiplayer was tested with two players on a hosted game, and with one player on a dedicated server. The chemlights were tested with one player on a dedicated server, together with soldiers run by the server. So were the two flares, also with a player who joined after a trip flare was set up.
 
 ## Working on the mod
 

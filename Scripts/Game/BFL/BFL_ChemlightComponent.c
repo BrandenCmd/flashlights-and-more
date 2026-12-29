@@ -143,6 +143,44 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return which control hints belong to it
+	BFL_EHintItem GetHintItem()
+	{
+		return BFL_EHintItem.CHEMLIGHT;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return true when the key does the second thing, such as throwing it
+	bool IsSecondStep()
+	{
+		return m_bCracked;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return share of its brightness it has at this moment, for a flame that flickers
+	protected float GetFlicker()
+	{
+		return 1;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return where the light shines from
+	protected vector GetLightPosition()
+	{
+		vector position = GetOwner().GetOrigin();
+		if (m_iMode == EGadgetMode.ON_GROUND)
+			position = position + vector.Up * m_fGroundLift;
+
+		return position;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void PlayUseSound()
+	{
+		SCR_SoundManagerModule.CreateAndPlayAudioSource(GetOwner(), SCR_SoundEvent.SOUND_FLASHLIGHT_ON);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Item in the hand: cracks it, or throws it when that was done before
 	override void ActivateAction()
 	{
@@ -174,7 +212,7 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 		if (!state)
 			return;
 
-		SCR_SoundManagerModule.CreateAndPlayAudioSource(GetOwner(), SCR_SoundEvent.SOUND_FLASHLIGHT_ON);
+		PlayUseSound();
 		ChimeraWorld world = ChimeraWorld.CastFrom(GetOwner().GetWorld());
 		if (m_bCracked || !world)
 			return;
@@ -253,6 +291,7 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 		if (m_Light && !m_Light.IsEnabled())
 			m_Light.SetEnabled(true);
 
+		brightness = brightness * GetFlicker();
 		if (Math.AbsFloat(brightness - m_fShownBrightness) > 0.005 * brightness)
 		{
 			m_fShownBrightness = brightness;
@@ -266,11 +305,7 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 		if (!m_Light)
 			return;
 
-		vector position = GetOwner().GetOrigin();
-		if (m_iMode == EGadgetMode.ON_GROUND)
-			position = position + vector.Up * m_fGroundLift;
-
-		m_Light.SetOrigin(position);
+		m_Light.SetOrigin(GetLightPosition());
 		m_Light.Update();
 	}
 
@@ -545,6 +580,23 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return direction the player aims in
+	protected vector GetAim(notnull CharacterControllerComponent controller)
+	{
+		vector angles = controller.GetInputContext().GetAimingAngles() * Math.RAD2DEG;
+		vector aim[4];
+		Math3D.AnglesToMatrix(Vector(angles[0], angles[1], 0), aim);
+		return aim[2];
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Only for the player who moves the arm, at the moment it leaves the hand
+	protected void ReleaseSwing(notnull ChimeraCharacter character, vector direction)
+	{
+		SCR_GadgetManagerComponent.GetGadgetManager(character).BFL_AskThrowChemlight(this, direction);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The player who throws decides when it leaves the hand
 	protected void UpdateSwing(notnull ChimeraCharacter character, notnull CharacterControllerComponent controller, bool held, float timeSlice)
 	{
@@ -556,12 +608,7 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 		{
 			m_bReleased = true;
 			if (held && character == SCR_PlayerController.GetLocalControlledEntity() && controller.GetLifeState() == ECharacterLifeState.ALIVE)
-			{
-				vector angles = controller.GetInputContext().GetAimingAngles() * Math.RAD2DEG;
-				vector aim[4];
-				Math3D.AnglesToMatrix(Vector(angles[0], angles[1], 0), aim);
-				SCR_GadgetManagerComponent.GetGadgetManager(character).BFL_AskThrowChemlight(this, aim[2]);
-			}
+				ReleaseSwing(character, GetAim(controller));
 		}
 
 		if (m_fSwing >= SWING_TIME)

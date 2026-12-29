@@ -1,0 +1,6 @@
+MatPBRBasic : "{AD04B939A2C3F083}Assets/_BaseMaterials/Equipment_MatPBRBasic.emat" {
+ Color 0.3 0.28 0.26 1
+ SurfaceProperties "{5EAA7FB0A83F90CF}Common/Materials/Game/plastic.gamemat"
+ BCRMap "{C2361EE8008F5EBB}Assets/Items/Equipment/Flares/Data/BFL_Flares_BCR.edds"
+ NMOMap "{0B6E50E0BBEEF2A8}Assets/Items/Equipment/Flares/Data/BFL_Flares_NMO.edds"
+}

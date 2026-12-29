@@ -1,0 +1,71 @@
+GameEntity : "{FDFE541E5637535C}Prefabs/Items/Equipment/Flares/BFL_Flare_base.et" {
+ ID "55A7D261B60EF2BD"
+ components {
+  BFL_FlareItemComponent "{C0206020C65AB477}" {
+   Attributes SCR_ItemAttributeCollection "{53919F22516A59CC}" {
+    ItemDisplayName UIInfo "{3CE9A7060C0CA24C}" {
+     Name "Road Flare"
+     Description "Red signal flare that burns for 15 minutes with an open flame. Marks a spot and lights up to 20 m around it. Once lit it cannot be switched off or put away, and it goes out under water."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{74E169150064E690}" {
+     Weight 0.195
+     ItemVolume 172
+     RestingAdditiveOffsetLS 0.1365 0 0
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{552A7DE52BC82437}" {
+      CameraOrbitAngles -25 -25 0
+      CameraDistanceToItem 1.05
+     }
+     SCR_SelectionMenuPreviewAttributes "{69FF53B595EFF478}" {
+      m_fCustomFov 20
+     }
+    }
+    CommonItemType "BFL_ROADFLARE"
+   }
+  }
+  MeshObject "{8FAE7DF851744B6F}" {
+   Object "{A6EFC528B0A5203D}Assets/Items/Equipment/Flares/BFL_RoadFlare.xob"
+  }
+  BFL_RoadFlareComponent "{40C5DD5FE194D45D}" {
+   m_eUseMask 7
+   m_eAnimVariable MX991
+   m_aFade {
+    BFL_ChemlightFade "{A9655FEBBBD25E89}" {
+     m_fMinutes 0
+     m_fBrightness 1
+    }
+    BFL_ChemlightFade "{571E0627D0AE66D9}" {
+     m_fMinutes 14.95
+     m_fBrightness 1
+    }
+    BFL_ChemlightFade "{AFD72593F42DE5AE}" {
+     m_fMinutes 15
+     m_fBrightness 0.02
+    }
+   }
+   m_vLightColor 1 0.13 0.06
+   m_fLightValue 7.6
+   m_fGroundLift 0.12
+   m_fGripOffset 0.075
+   m_vGrip -0.18 -0.36 0.4
+   m_vStick -0.35 0.55 0.75
+   m_vFingers 0.2 0.2 1
+   m_vElbow -0.35 -1 -0.2
+   m_sLitModel "{EFE3E46F777F70A2}Assets/Items/Equipment/Flares/BFL_RoadFlare_Lit.xob"
+   m_sEffect "{6F0A4678DBE7E615}Assets/Items/Equipment/Flares/Particles/BFL_RoadFlare.ptc"
+   m_vFlame 0 0.143 0
+   m_fLightDistance 0.05
+   m_fFlicker 0.1
+   m_sIgniteSound "SOUND_DEPLOY"
+  }
+ }
+ {
+  LightEntity {
+   ID "74D574E8B13CADD1"
+   Color 1 0.13 0.06 1
+   LV 7.6
+   Radius 20
+  }
+ }
+}

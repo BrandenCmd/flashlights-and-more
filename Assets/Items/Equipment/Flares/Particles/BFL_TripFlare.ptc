@@ -1,0 +1,164 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef flame {
+   ShapeType Point
+   ShapeSize 1 0 1
+   MaxNum 4
+   BirthRate 20
+   Offset 0 0 0
+   Angles 0 0 0
+   LocalTransform 1
+   LodMin 0
+   LodMax 1
+   Material "{5C5033CB29205A1D}Particles/_Materials/Gas/Flame_Base_Pillar_01.emat"
+   StreakFullUV 0
+   SizeMultiplier 0.4
+   SizeRND 0.2
+   ScaleX 0.789
+   CenterY -0.946
+   RotMultiplier 0
+   RandomRotDir 1
+   VelAngle 1
+   RandomAngle 1
+   Velocity 0.3
+   VelocityRND 0
+   AirResistance 20
+   AirResistanceRND 0
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   Lifetime 0.2
+   LifetimeRND 0.1
+   Color {
+    0 1 1 1 0.3 1 0.9 0.7 1 0.5 0.35 0.2
+   }
+   Alpha {
+    0 0 0.016 0.936 0.635 1 1 0
+   }
+   RotationSpeed {
+    0 1 0.29 0.872 0.621 0.192 1 0
+   }
+   Size {
+    0 0.4 1 1
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+  EmitterDef halo {
+   ShapeType Point
+   ShapeSize 1 0 1
+   ConeAngle 360 0 50
+   MaxNum 2
+   BirthRate 1000
+   Offset 0 0 0
+   Angles 0 0 0
+   LocalTransform 1
+   LodMin 0
+   LodMax 4
+   Material "{91B425EA62ED7DF2}Particles/_Materials/Glow_Flare.emat"
+   StreakFullUV 0
+   SizeMultiplier 0.35
+   SizeRND 0
+   RotMultiplier 0
+   RandomAngle 1
+   Velocity 0
+   VelocityRND 0
+   GravityMultiply 0
+   GravityMultiplyRND 0
+   Lifetime 0.2
+   LifetimeRND 0.1
+   Color {
+    0 0.06 0.045 0.027 1 0.06 0.045 0.027
+   }
+   Alpha {
+    0 0 0.268 0.291 0.719 0.318 1 0
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+  EmitterDef sparks {
+   ShapeType Point
+   ShapeSize 1 0 1
+   ConeAngle 360 0 50
+   MaxNum 20
+   BirthRate 40
+   BirthRateRND 0
+   Offset 0 0 0
+   Angles 0 0 0
+   LodMin 0
+   LodMax 0
+   Material "{D9FC42124DBB8845}Particles/_Materials/Fire/Base_Sparks_06.emat"
+   StretchMultiplier 1.05
+   SizeMultiplier 0.02
+   SizeRND 0
+   ScaleX 0.267
+   ScaleY 0.788
+   VelAngle 1
+   Velocity 5
+   VelocityRND 4
+   AirResistance 8
+   AirResistanceRND 4
+   WindInfluence 0.05
+   GravityMultiply 0.4
+   GravityMultiplyRND 1
+   RandomFrame 1
+   Lifetime 0.2
+   LifetimeRND 0.4
+   Color {
+    0 1 0.97 0.85 0.4 1 0.7 0.3 1 0.7 0.2 0.05
+   }
+   Alpha {
+    0 0 0.045 0.984 0.439 0.4 1 0
+   }
+   Size {
+    0 0 0.035 0.984 0.734 0.92 1 0
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+  EmitterDef smoke {
+   ConeAngle 360 5 15
+   ConeAngleRndRange 20
+   MaxNum 200
+   BirthRate 7
+   BirthRateRND 0
+   Offset 0 0 0
+   Angles 0 0 0
+   LodMin 0
+   LodMax 2
+   Material "{5C751A80FB6CD3F4}Particles/_Materials/Gas/Smoke_loop_02.emat"
+   StretchMultiplier 0
+   SizeMultiplier 5
+   SizeRND 1.25
+   RotMultiplier 10
+   RotRND 30
+   RandomRotDir 1
+   BillboardingType Full
+   RandomAngle 1
+   Velocity 3
+   VelocityRND 0.8999999999999999
+   AirResistance 1
+   WindInfluence 0.4
+   ParentVelRelToAir 1
+   GravityMultiply -0.05
+   AnimFPS 30
+   LifetimeByAnim 0
+   Lifetime 7
+   LifetimeRND 2.8000000000000003
+   Color {
+    0 1 0.98 0.95 1 0.8 0.8 0.8
+   }
+   Alpha {
+    0 0 0.06 0.55 0.3 0.44000000000000006 0.65 0.1375 1 0
+   }
+   RotationSpeed {
+    0 1 1 0.104
+   }
+   Size {
+    0 0.06 0.15 0.2 0.4 0.5 1 1
+   }
+   EmittingTime 1
+   Repeat 1
+  }
+ }
+}

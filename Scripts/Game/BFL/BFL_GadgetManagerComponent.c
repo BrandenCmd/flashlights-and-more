@@ -320,4 +320,24 @@ modded class SCR_GadgetManagerComponent
 		if (character && chemlight && BFL_IsCarried(chemlight.GetOwner()))
 			chemlight.Throw(character, direction);
 	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \param[in] spot where the wire or the flare goes
+	//! \param[in] normal of the surface there
+	void BFL_AskPlaceTripFlare(notnull BFL_TripFlareComponent flare, vector spot, vector normal)
+	{
+		RplId id = Replication.FindItemId(flare);
+		if (id.IsValid())
+			Rpc(RPC_BFL_AskPlaceTripFlare, id, spot, normal);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RPC_BFL_AskPlaceTripFlare(RplId id, vector spot, vector normal)
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(GetOwner());
+		BFL_TripFlareComponent flare = BFL_TripFlareComponent.Cast(Replication.FindItem(id));
+		if (character && flare && BFL_IsCarried(flare.GetOwner()))
+			flare.Place(character, spot, normal);
+	}
 }

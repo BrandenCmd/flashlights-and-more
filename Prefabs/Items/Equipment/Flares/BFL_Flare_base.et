@@ -1,0 +1,137 @@
+GameEntity {
+ ID "55A7D261B60EF2BD"
+ components {
+  Persistence "{BC8AE0E0F11467DD}" {
+  }
+  SignalsManagerComponent "{89BAB900FFF5F75A}" {
+  }
+  SoundComponent "{24C83337215F67D1}" {
+   Filenames {
+    "{A175E59B081F5D71}Sounds/Ammo/Flares/Ammo_Flares_ProjectileTravelling_40mm_Deployed.acp"
+   }
+  }
+  BFL_FlareItemComponent "{C0206020C65AB477}" {
+   Attributes SCR_ItemAttributeCollection "{53919F22516A59CC}" {
+    ItemDisplayName UIInfo "{3CE9A7060C0CA24C}" {
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{74E169150064E690}" {
+     Weight 0.2
+     SizeSetupStrategy Manual
+     ItemDimensions 5 5 5
+     ItemVolume 170
+     RestingUP Right
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{D37B1225ED9DEEF7}" {
+     AnimationAttachments {
+      AnimationAttachmentInfo "{007E8CF556EDFF2C}" {
+       AnimGraph "{82906ACD75DF8523}Assets/Items/Equipment/workspaces/Flashlight_MX991.agr"
+       AnimInstance "{903E4A0B96B34B8F}Assets/Items/Equipment/workspaces/MX991_player.asi"
+       BindingName "Gadget"
+      }
+     }
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{552A7DE52BC82437}" {
+      CameraOrbitAngles -25 -25 0
+      CameraDistanceToItem 1
+      FOV 20
+     }
+     CharacterModifierAttributes "{375AF47734F90583}" {
+      CanBeEquippedInVehicle 0
+     }
+     SCR_SelectionMenuPreviewAttributes "{69FF53B595EFF478}" {
+      m_fCustomFov 11
+     }
+    }
+    m_Size SLOT_1x1
+    m_SlotType SLOT_GADGETS_STORAGE
+   }
+  }
+  MeshObject "{8FAE7DF851744B6F}" {
+   InheritVisibility 1
+  }
+  RigidBody "{29CE408EB3837A97}" {
+   LinearDamping 0.1
+   AngularDamping 1.2
+   ModelGeometry 1
+  }
+  SCR_SoundDataComponent "{86F2D55849DF6D33}" {
+   m_aAudioSourceConfiguration {
+    SCR_AudioSourceConfiguration "{AFB90A04962766C6}" {
+     m_sSoundProject "{12A94705DF2BFD25}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic.acp"
+     m_sSoundEventName "SOUND_PICK_UP"
+    }
+    SCR_AudioSourceConfiguration "{21FD5440D666C240}" {
+     m_sSoundProject "{12A94705DF2BFD25}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic.acp"
+     m_sSoundEventName "SOUND_EQUIP"
+     m_eFlags 0
+    }
+    SCR_AudioSourceConfiguration "{2B2C8B2254453E4F}" {
+     m_sSoundProject "{CC0E5A1324E761C1}Sounds/Items/_SharedData/Drop/Items_Drop_Generic.acp"
+     m_sSoundEventName "SOUND_DROP"
+    }
+   }
+  }
+  ActionsManagerComponent "{7A8621AE40B94AC2}" {
+   ActionContexts {
+    UserActionContext "{397EB2F6DA36F039}" {
+     ContextName "default"
+     Position PointInfo "{4C608CB8C389B7C7}" {
+     }
+    }
+   }
+   additionalActions {
+    BFL_FlarePickUpAction "{C1B2D7FF3552CE8A}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo SCR_ActionUIInfo "{6C6A4B811A32D407}" {
+      Name "#AR-Inventory_PickUp"
+      m_sIconName "pick-up"
+     }
+    }
+    BFL_FlareEquipAction "{CE3C0063D7AFDE16}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo SCR_ActionUIInfo "{AF538D673243BD90}" {
+      Name "#AR-Inventory_Equip"
+      m_sIconName "pick-up"
+     }
+     "Sort Priority" 2
+    }
+   }
+  }
+  GadgetGamepadEffectsManagerComponent "{3562DBCB7413A1CB}" {
+   OwnedEffects {
+    GamepadTriggerEffect "{B7D6F0F32410573C}" : "{F518B28F67EC05AD}Prefabs/Weapons/Core/Configs/TriggerEffects/Charged/TriggerEffect_ChargedGadget.conf" {
+    }
+   }
+  }
+  RplComponent "{9F72D60A98EDEEF9}" {
+   "Rpl State Override" Runtime
+   "Parent Node From Parent Entity" 0
+  }
+  Hierarchy "{A108A416C1932793}" {
+  }
+ }
+ {
+  LightEntity {
+   ID "74D574E8B13CADD1"
+   components {
+    Hierarchy "{B58A5028257E5AF4}" {
+    }
+   }
+   LV 8
+   ClipEV -10
+   Enabled 0
+   Type Point
+   Radius 20
+   DistanceAttenuation 1
+   Dynamic 1
+   CastShadow 0
+   Visualization Disabled
+   LensFlareType Disabled
+  }
+ }
+}
