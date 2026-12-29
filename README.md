@@ -54,7 +54,7 @@ In Game Master both are listed with the tripods of the US, USSR and FIA. Both ar
 - The flashlight cannot be held together with a pistol inside a vehicle, or while climbing or swimming.
 - All of the lights get dimmer towards the end of their range.
 - The game does not draw a light that reaches more than about 500 m from your camera. If you stand further along a searchlight's beam, the mod therefore draws the far part with a second light on your PC. It leaves the far part out when something blocks the beam before it.
-- Multiplayer was tested with two players on a hosted game. Dedicated servers have not been tested yet.
+- Multiplayer was tested with two players on a hosted game, and with one player on a dedicated server.
 
 ## Working on the mod
 

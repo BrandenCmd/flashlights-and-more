@@ -25,6 +25,7 @@ class BFL_SearchlightComponent : ScriptComponent
 	protected static const float MIN_FAR_RADIUS = 60;
 	protected static const float FAR_STEP = 10;
 	protected static const float BLOCKED_CHECK_INTERVAL = 0.25;
+	protected static const int IN_USE_CHECK_INTERVAL = 250; // ms
 
 	[Attribute("360", UIWidgets.EditBox, "Length of the beam in metres")]
 	protected float m_fRange;
@@ -53,6 +54,7 @@ class BFL_SearchlightComponent : ScriptComponent
 	protected float m_fStepSpeed;
 	protected float m_fGroundL;
 	protected float m_fGroundR;
+	protected bool m_bUpdating;
 
 	//------------------------------------------------------------------------------------------------
 	bool IsLit()
@@ -289,8 +291,23 @@ class BFL_SearchlightComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	override void EOnFrame(IEntity owner, float timeSlice)
+	//! Starts the updates of every frame once somebody operates the searchlight or it shines. The frame event cannot be used
+	//! for this: the engine does not send it to the machines of players who watch somebody else's searchlight.
+	protected void CheckInUse()
 	{
+		if (m_bUpdating || (!IsLit() && !m_Compartment.GetOccupant()))
+			return;
+
+		m_bUpdating = true;
+		GetGame().GetCallqueue().CallLater(UpdateLooks, 0, true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Runs every frame while the searchlight is in use
+	protected void UpdateLooks()
+	{
+		IEntity owner = GetOwner();
+		float timeSlice = owner.GetWorld().GetTimeSlice();
 		ChimeraCharacter occupant;
 		if (m_Compartment)
 			occupant = ChimeraCharacter.Cast(m_Compartment.GetOccupant());
@@ -312,11 +329,23 @@ class BFL_SearchlightComponent : ScriptComponent
 			UpdateOperator(owner, timeSlice);
 
 		UpdateBeam(owner, timeSlice);
+
+		if (!m_Operator && !IsLit())
+		{
+			m_bUpdating = false;
+			GetGame().GetCallqueue().Remove(UpdateLooks);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override void OnDelete(IEntity owner)
 	{
+		if (GetGame() && GetGame().GetCallqueue())
+		{
+			GetGame().GetCallqueue().Remove(CheckInUse);
+			GetGame().GetCallqueue().Remove(UpdateLooks);
+		}
+
 		if (m_FarLight)
 			delete m_FarLight;
 
@@ -340,8 +369,8 @@ class BFL_SearchlightComponent : ScriptComponent
 		m_Compartment = slots[0];
 
 		// Only for the looks, so a dedicated server does not need it
-		if (!System.IsConsoleApp())
-			SetEventMask(owner, EntityEvent.FRAME);
+		if (!System.IsConsoleApp() && GetGame().InPlayMode())
+			GetGame().GetCallqueue().CallLater(CheckInUse, IN_USE_CHECK_INTERVAL, true);
 	}
 
 	//------------------------------------------------------------------------------------------------

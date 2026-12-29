@@ -496,6 +496,10 @@ class BFL_HandheldFlashlightComponent : SCR_FlashlightComponent
 	//! Keeps the way of holding in line with the weapon in hand. Runs only for the local player.
 	protected void UpdateHoldType()
 	{
+		// The server decides what happens to it then. Asking could get there before the death does, and it would not fall down lit
+		if (IsOwnerDown())
+			return;
+
 		SCR_GadgetManagerComponent gadgetManager = SCR_GadgetManagerComponent.GetGadgetManager(m_CharacterOwner);
 		// Interrupting a weapon change makes the character drop the flashlight
 		if (!gadgetManager || m_CharacterOwner.GetCharacterController().IsChangingItem())
