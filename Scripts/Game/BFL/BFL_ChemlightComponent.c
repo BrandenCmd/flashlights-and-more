@@ -20,6 +20,7 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 {
 	protected static const float BLEND_SPEED = 5;
 	protected static const int LOOK_INTERVAL = 100; // ms
+	protected static const int REST_INTERVAL = 200; // ms, while it lies still
 	protected static const float AIM_SHARE = 0.5; // how far the hand follows the aim up and down
 	protected static const float SWING_TIME = 0.55;
 	protected static const float SWING_RELEASE = 0.36;
@@ -77,6 +78,7 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 	protected LightEntity m_Light;
 	protected ParametricMaterialInstanceComponent m_Tube;
 	protected float m_fShownBrightness = -1;
+	protected int m_iLookInterval; // ms
 	protected float m_fWeight;
 	protected float m_fSwing = -1; // s since the throw began
 	protected bool m_bReleased;
@@ -192,6 +194,20 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return time between two updates of the light, longer when it lies still
+	protected int GetLookInterval()
+	{
+		if (m_iMode != EGadgetMode.ON_GROUND)
+			return LOOK_INTERVAL;
+
+		Physics body = GetOwner().GetPhysics();
+		if (body && body.IsActive())
+			return LOOK_INTERVAL;
+
+		return REST_INTERVAL;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Keeps light and tube up to date for as long as there is something to see
 	protected void StartLook()
 	{
@@ -200,9 +216,10 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 
 		GetGame().GetCallqueue().Remove(UpdateLook);
 		m_fShownBrightness = -1;
+		m_iLookInterval = GetLookInterval();
 		UpdateLook();
 		if (m_bCracked && m_iMode != EGadgetMode.IN_STORAGE && GetTimeLeft() > 0)
-			GetGame().GetCallqueue().CallLater(UpdateLook, LOOK_INTERVAL, true);
+			GetGame().GetCallqueue().CallLater(UpdateLook, m_iLookInterval, true);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -222,6 +239,14 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 
 			GetGame().GetCallqueue().Remove(UpdateLook);
 			return;
+		}
+
+		int interval = GetLookInterval();
+		if (interval != m_iLookInterval)
+		{
+			m_iLookInterval = interval;
+			GetGame().GetCallqueue().Remove(UpdateLook);
+			GetGame().GetCallqueue().CallLater(UpdateLook, m_iLookInterval, true);
 		}
 
 		// The engine turns the light off when the item becomes inactive, such as when it comes to rest
@@ -439,6 +464,7 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 		body.SetActive(ActiveState.ACTIVE);
 		body.SetVelocity(velocity);
 		body.SetAngularVelocity(Vector(velocity[2], 0, -velocity[0]) * 1.1); // end over end
+		StartLook();
 	}
 
 	//------------------------------------------------------------------------------------------------
