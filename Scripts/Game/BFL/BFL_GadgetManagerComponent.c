@@ -286,6 +286,10 @@ modded class SCR_GadgetManagerComponent
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
 	protected void RPC_BFL_AskSwingChemlight(RplId id)
 	{
+		BFL_ChemlightComponent chemlight = BFL_ChemlightComponent.Cast(Replication.FindItem(id));
+		if (!chemlight || !BFL_IsCarried(chemlight.GetOwner()))
+			return;
+
 		RPC_BFL_DoSwingChemlight(id);
 		Rpc(RPC_BFL_DoSwingChemlight, id);
 	}

@@ -444,7 +444,8 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 	//------------------------------------------------------------------------------------------------
 	protected void StartPose()
 	{
-		if (!m_CharacterOwner)
+		// A dedicated server shows no arms
+		if (!m_CharacterOwner || System.IsConsoleApp())
 			return;
 
 		if (!m_Pose || m_Pose.GetCharacter() != m_CharacterOwner)
@@ -491,8 +492,13 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 		bool held = m_iMode == EGadgetMode.IN_HAND && m_CharacterOwner == character;
 		UpdateSwing(character, controller, held, timeSlice);
 
-		if (!m_Pose.IsValid() || System.IsConsoleApp())
+		if (!m_Pose.IsValid())
+		{
+			if (!held)
+				StopPose();
+
 			return;
+		}
 
 		float goal;
 		if ((held || m_fSwing >= 0) && !BFL_HandheldFlashlightComponent.IsLeftHandBusy(controller) && controller.GetLifeState() == ECharacterLifeState.ALIVE)
@@ -677,7 +683,9 @@ class BFL_ChemlightTicker : GenericEntity
 	{
 		m_Chemlight = null;
 		ClearEventMask(EntityEvent.POSTFRAME);
-		GetGame().GetCallqueue().Call(SCR_EntityHelper.DeleteEntityAndChildren, this);
+		// Gone when the game is closing, the world then deletes this too
+		if (GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().Call(SCR_EntityHelper.DeleteEntityAndChildren, this);
 	}
 
 	//------------------------------------------------------------------------------------------------

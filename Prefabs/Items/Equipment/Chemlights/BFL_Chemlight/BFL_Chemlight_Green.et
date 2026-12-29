@@ -36,15 +36,15 @@ GameEntity : "{078C6DA844EE2A2F}Prefabs/Items/Equipment/Chemlights/BFL_Chemlight
     }
    }
    m_vLightColor 0.05 1 0.1
-   m_fLightValue 1.5
-   m_fGlow 25
+   m_fLightValue 1.266
+   m_fGlow 21
   }
  }
  {
   LightEntity {
    ID "D64967CEC93EF0CC"
    Color 0.05 1 0.1 1
-   LV 1.5
+   LV 1.266
    Radius 5
   }
  }

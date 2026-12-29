@@ -100,7 +100,7 @@ GameEntity : "{5C848F741AE1CE15}Prefabs/Items/Core/ItemGameEntity_base.et" {
     Hierarchy "{74853616B02245CC}" {
     }
    }
-   LV 1.5
+   LV 1.266
    ClipEV -10
    Enabled 0
    Type Point

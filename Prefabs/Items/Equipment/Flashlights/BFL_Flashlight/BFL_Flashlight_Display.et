@@ -12,12 +12,12 @@ GameEntity {
   BFL_HandheldFlashlightComponent "{4DFB34B298125D62}" {
    m_eUseMask 7
    m_eAnimVariable MX991
-   m_fEmissiveIntensity 120
+   m_fEmissiveIntensity 102
    m_aLenseArray {
     SCR_LenseColor "{5135EC267B3449C6}" {
      m_sDescription "White"
      m_vLenseColor 1 0.955 0.87
-     m_fLightValue 11.35
+     m_fLightValue 11.12
     }
    }
   }
@@ -61,7 +61,7 @@ GameEntity {
    coords 0 0.158 0
    angleX 90
    Color 1 0.955 0.87 1
-   LV 11.35
+   LV 11.12
    ProjectionMap "{B4D679DF31132F69}Assets/Items/Equipment/Flashlights/BFL_Flashlight/Data/BFL_Flashlight_Beam.edds"
    ClipEV -10
    Enabled 0

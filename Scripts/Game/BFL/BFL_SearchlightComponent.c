@@ -30,7 +30,7 @@ class BFL_SearchlightComponent : ScriptComponent
 	[Attribute("360", UIWidgets.EditBox, "Length of the beam in metres")]
 	protected float m_fRange;
 
-	[Attribute("14.05", UIWidgets.EditBox, "LV of the lamp's light, used to match the second light")]
+	[Attribute("13.82", UIWidgets.EditBox, "LV of the lamp's light, used to match the second light")]
 	protected float m_fLightValue;
 
 	[Attribute("72", UIWidgets.EditBox, "Cone angle of the lamp's light, used to match the second light")]

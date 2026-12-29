@@ -1,7 +1,7 @@
 MatPBRBasic : "{AD04B939A2C3F083}Assets/_BaseMaterials/Equipment_MatPBRBasic.emat" {
  Color 0.9 0.95 1 1
  Emissive 1 0.95 0.86 0
- EmissiveLV -11
+ EmissiveLV -11.23
  Sort translucent
  SurfaceProperties "{3DC7C8A918E3F4A5}Common/Materials/Game/glass.gamemat"
  AlphaMul 0.08

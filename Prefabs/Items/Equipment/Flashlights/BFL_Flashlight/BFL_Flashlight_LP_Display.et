@@ -4,7 +4,7 @@ GameEntity : "{59AF4D40B94124A1}Prefabs/Items/Equipment/Flashlights/BFL_Flashlig
   BFL_HandheldFlashlightComponent "{4DFB34B298125D62}" {
    m_aLenseArray {
     SCR_LenseColor "{5135EC267B3449C6}" {
-     m_fLightValue 10.35
+     m_fLightValue 10.12
     }
    }
   }
@@ -12,7 +12,7 @@ GameEntity : "{59AF4D40B94124A1}Prefabs/Items/Equipment/Flashlights/BFL_Flashlig
  {
   LightEntity {
    ID "7DD0F2A0B64CC1A3"
-   LV 10.35
+   LV 10.12
    Radius 45
   }
  }

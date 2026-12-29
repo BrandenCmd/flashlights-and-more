@@ -3,7 +3,7 @@ Turret : "{C59A611198A0B88E}Prefabs/Weapons/Tripods/BFL_Searchlight/BFL_Searchli
  components {
   BFL_SearchlightComponent "{5DBBF8603FECAB61}" {
    m_fRange 180
-   m_fLightValue 13.05
+   m_fLightValue 12.82
   }
   BaseLightManagerComponent "{8E44B48A513AB51A}" {
    LightSlots {
