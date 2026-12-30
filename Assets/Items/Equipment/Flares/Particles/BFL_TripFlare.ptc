@@ -120,7 +120,7 @@ EffectDef {
    ConeAngle 360 5 15
    ConeAngleRndRange 20
    MaxNum 200
-   BirthRate 7
+   BirthRate 5
    BirthRateRND 0
    Offset 0 0 0
    Angles 0 0 0
@@ -128,28 +128,28 @@ EffectDef {
    LodMax 2
    Material "{5C751A80FB6CD3F4}Particles/_Materials/Gas/Smoke_loop_02.emat"
    StretchMultiplier 0
-   SizeMultiplier 5
-   SizeRND 1.25
+   SizeMultiplier 3.4
+   SizeRND 0.85
    RotMultiplier 10
    RotRND 30
    RandomRotDir 1
    BillboardingType Full
    RandomAngle 1
-   Velocity 3
-   VelocityRND 0.8999999999999999
+   Velocity 2.7
+   VelocityRND 0.81
    AirResistance 1
    WindInfluence 0.4
    ParentVelRelToAir 1
    GravityMultiply -0.05
    AnimFPS 30
    LifetimeByAnim 0
-   Lifetime 7
-   LifetimeRND 2.8000000000000003
+   Lifetime 5.5
+   LifetimeRND 2.2
    Color {
-    0 1 0.98 0.95 1 0.8 0.8 0.8
+    0 0.78 0.76 0.74 1 0.62 0.62 0.62
    }
    Alpha {
-    0 0 0.06 0.55 0.3 0.44000000000000006 0.65 0.1375 1 0
+    0 0 0.06 0.42 0.3 0.336 0.65 0.105 1 0
    }
    RotationSpeed {
     0 1 1 0.104

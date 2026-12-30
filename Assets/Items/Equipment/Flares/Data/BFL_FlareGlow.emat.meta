@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5CDECB29A0218195}Assets/Items/Equipment/Flares/Data/BFL_FlareGlow.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

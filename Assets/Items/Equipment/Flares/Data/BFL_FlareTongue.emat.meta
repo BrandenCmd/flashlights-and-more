@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3994C1185E1B012C}Assets/Items/Equipment/Flares/Data/BFL_FlareTongue.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

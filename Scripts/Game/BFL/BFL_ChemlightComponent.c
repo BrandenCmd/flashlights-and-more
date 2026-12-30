@@ -29,7 +29,10 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 	protected static const float THROW_START = 0.45; // in front of the eyes
 	protected static const int SETTLE_INTERVAL = 50; // ms
 	protected static const float CATCH_HEIGHT = 0.03; // m
+	protected static const float FLAT = 0.1; // up part of its long axis when it lies flat
+	protected static const float LOWER_DISTANCE = 0.06; // m, gap that is closed when it lies still
 	protected static const float SETTLE_SPEED = 0.25;
+	protected static const float SETTLE_TURN = 0.3; // rad/s, it can still tip over above this
 	protected static const float SETTLE_TIMEOUT = 15; // s
 	protected static const float MAX_LITTER_TIME = 7200; // s
 
@@ -399,14 +402,36 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 		}
 
 		CatchTunnelling(body);
-		if (m_fFlight < 0.5 || body.IsActive() && body.GetVelocity().Length() > SETTLE_SPEED && m_fFlight < SETTLE_TIMEOUT)
+		bool moves = body.GetVelocity().Length() > SETTLE_SPEED || body.GetAngularVelocity().Length() > SETTLE_TURN;
+		if (m_fFlight < 0.5 || body.IsActive() && moves && m_fFlight < SETTLE_TIMEOUT)
 			return;
 
 		GetGame().GetCallqueue().Remove(CheckSettled);
 		vector transform[4];
 		GetOwner().GetWorldTransform(transform);
+		transform[3] = GetRestPosition(transform);
 		Settle(transform[3], transform[1], transform[0]);
 		Rpc(RPC_DoSettle, transform[3], transform[1], transform[0]);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Physics keeps a small gap below thin things, which shows on flat ground
+	//! \return where it touches the surface it lies on, or its position when it leans on something
+	protected vector GetRestPosition(vector transform[4])
+	{
+		vector mins, maxs;
+		GetOwner().GetBounds(mins, maxs);
+		array<IEntity> exclude = {GetOwner()};
+		TraceParam trace = new TraceParam();
+		trace.Start = transform[3];
+		trace.End = transform[3] - vector.Up * LOWER_DISTANCE;
+		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
+		trace.ExcludeArray = exclude;
+		float free = GetOwner().GetWorld().TraceMove(trace, null);
+		if (free >= 1 || ChimeraCharacter.Cast(trace.TraceEnt) || Math.AbsFloat(vector.Dot(trace.TraceNorm, transform[1])) > FLAT)
+			return transform[3];
+
+		return transform[3] - vector.Up * Math.Max(free * LOWER_DISTANCE - maxs[0], 0);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -477,6 +502,8 @@ class BFL_ChemlightComponent : SCR_GadgetComponent
 
 		body.SetVelocity(vector.Zero);
 		body.SetAngularVelocity(vector.Zero);
+		if (Math.AbsFloat(up[1]) < FLAT)
+			body.SetActive(ActiveState.INACTIVE);
 	}
 
 	//------------------------------------------------------------------------------------------------

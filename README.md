@@ -88,7 +88,7 @@ A throw goes where you look, about 15 m on level ground.
 
 ## Road Flare
 
-A red signal flare, 30 cm long, that burns for 15 minutes with an open flame, pale smoke, a few sparks and a hiss. It flickers, and lights up 20 m around it.
+A red signal flare, 30 cm long, that burns for 15 minutes with an open red flame, a thin trail of smoke, a few sparks and a hiss. It flickers, and lights up 20 m around it.
 
 - **Cannot be switched off or put away.** A burning flare that goes into a pocket falls to the ground after about 2 seconds.
 - **Goes out under water.**
@@ -98,7 +98,7 @@ It is in the US, USSR and FIA arsenals under equipment and costs 2 supplies.
 
 ## M49A1 Trip Flare
 
-A US surface trip flare on a stake, with up to 15 m of wire. When something walks into the wire, it burns for 1 minute with a very bright, yellowish white light and thick white smoke. It lights up 300 m around it and casts shadows.
+A US surface trip flare on a stake, with up to 15 m of wire. When something walks into the wire, it burns for 1 minute with a very bright, yellowish white light and some white smoke. It lights up 300 m around it and casts shadows.
 
 1. Take it in the hand, aim at the ground, a wall or a tree close to you, and press the key. This ties the far end of the wire.
 2. Walk to the other side and press the key again to set up the flare. A see-through preview shows where it goes. It turns yellow when the wire is too long or something is in its way.

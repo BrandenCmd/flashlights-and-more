@@ -1,0 +1,14 @@
+Particle {
+ AlbedoMap "{09A6B202C3512192}Particles/_Textures/Fire_Candle_BC.edds"
+ Emissive 1 1 1 0
+ EmissiveLV 4.3
+ EmissiveAbsoluteLV 0
+ AlphaToEmissiveLV FromAlphaCurves
+ BlendMode Additive_AlphaModulate
+ TileU 4
+ TileV 4
+ SphereSizeMultiplier 0
+ Softness 0
+ CameraBlendNear 0.05
+ CameraBlendFar 0.1
+}
