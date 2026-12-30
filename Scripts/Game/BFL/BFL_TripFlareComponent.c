@@ -114,6 +114,44 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return model before it goes off
+	protected ResourceName GetSetModel(bool wall)
+	{
+		if (wall)
+			return WALL_MODEL;
+
+		return FLARE_MODEL;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return where the wire is tied to it
+	protected vector GetHook()
+	{
+		return HOOK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return how far its origin is above the ground
+	protected float GetGripHeight()
+	{
+		return GRIP_HEIGHT;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return how far its origin is in front of a wall
+	protected float GetWallGap()
+	{
+		return WALL_GAP;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return height of the wire that somebody lying down stays below
+	protected float GetCrawlHeight()
+	{
+		return CRAWL_HEIGHT;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! \return where the wire is tied at the far end
 	protected static vector GetPegEnd(vector peg, vector normal)
 	{
@@ -134,14 +172,14 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 
 	//------------------------------------------------------------------------------------------------
 	//! The flare stands upright and turns its trigger towards the wire, on a wall it looks away from that
-	protected static void GetFlareTransform(vector spot, vector normal, vector pegEnd, out vector transform[4])
+	protected void GetFlareTransform(vector spot, vector normal, vector pegEnd, out vector transform[4])
 	{
 		vector forward = pegEnd - spot;
-		vector position = spot + vector.Up * GRIP_HEIGHT;
+		vector position = spot + vector.Up * GetGripHeight();
 		if (IsWall(normal))
 		{
 			forward = normal;
-			position = spot + normal * WALL_GAP;
+			position = spot + normal * GetWallGap();
 		}
 
 		forward[1] = 0;
@@ -212,7 +250,7 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 		vector transform[4];
 		vector from = GetPegEnd(m_vPeg, m_vPegNormal);
 		GetFlareTransform(spot, normal, from, transform);
-		vector to = HOOK.Multiply4(transform);
+		vector to = GetHook().Multiply4(transform);
 		float length = vector.Distance(from, to);
 		if (length > MAX_WIRE)
 			return "The wire is only 15 m long";
@@ -421,10 +459,7 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 	//------------------------------------------------------------------------------------------------
 	override protected ResourceName GetLitModel()
 	{
-		if (m_bWallModel)
-			return WALL_MODEL;
-
-		return FLARE_MODEL;
+		return GetSetModel(m_bWallModel);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -454,7 +489,7 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 		// It snaps when the flare goes off
 		bool stretched = !m_bCracked && (IsSet() && !GetOwner().GetParent() || m_iMode == EGadgetMode.IN_HAND);
 		vector from = GetPegEnd(m_vPeg, m_vPegNormal);
-		vector to = GetOwner().CoordToParent(HOOK);
+		vector to = GetOwner().CoordToParent(GetHook());
 		float length = vector.Distance(from, to);
 		if (!stretched || length > MAX_WIRE + 0.5 || length < 0.05)
 		{
@@ -590,9 +625,7 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 		else
 		{
 			GetFlareTransform(spot, normal, GetPegEnd(m_vPeg, m_vPegNormal), transform);
-			model = FLARE_MODEL;
-			if (IsWall(normal))
-				model = WALL_MODEL;
+			model = GetSetModel(IsWall(normal));
 
 			if (!CheckSpot(m_CharacterOwner, spot, normal).IsEmpty())
 				remap = GHOST_BLOCKED;
@@ -630,7 +663,7 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 		vector transform[4];
 		vector from = GetPegEnd(m_vPeg, m_vPegNormal);
 		GetFlareTransform(m_vSpot, m_vSpotNormal, from, transform);
-		vector to = HOOK.Multiply4(transform);
+		vector to = GetHook().Multiply4(transform);
 
 		m_aNear.Clear();
 		GetOwner().GetWorld().QueryEntitiesBySphere((from + to) * 0.5, vector.Distance(from, to) * 0.5 + QUERY_MARGIN, AddNear, null, EQueryEntitiesFlags.DYNAMIC);
@@ -702,7 +735,7 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 		float height = Math.Lerp(from[1], to[1], share);
 		float top = character.EyePosition()[1] + HEAD_ABOVE_EYES;
 		if (character.GetCharacterController().GetStance() == ECharacterStance.PRONE)
-			top = feet[1] + CRAWL_HEIGHT;
+			top = feet[1] + GetCrawlHeight();
 
 		// Room to jump over it or to crawl below
 		if (height < feet[1] + FOOT_HEIGHT || height > top)
@@ -784,19 +817,24 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Lights that reach too far from the camera are not drawn
+	protected void UpdateRadius()
+	{
+		vector camera[4];
+		GetOwner().GetWorld().GetCurrentCamera(camera);
+		float radius = Math.Clamp(MAX_LIGHT_REACH - vector.Distance(camera[3], GetOwner().GetOrigin()), MIN_LIGHT_RADIUS, m_fRadius);
+		if (Math.AbsFloat(radius - m_fShownRadius) <= 2)
+			return;
+
+		m_fShownRadius = radius;
+		m_Light.SetRadius(radius);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override protected void UpdateLook()
 	{
 		if (m_Light)
-		{
-			vector camera[4];
-			GetOwner().GetWorld().GetCurrentCamera(camera);
-			float radius = Math.Clamp(MAX_LIGHT_REACH - vector.Distance(camera[3], GetOwner().GetOrigin()), MIN_LIGHT_RADIUS, m_fRadius);
-			if (Math.AbsFloat(radius - m_fShownRadius) > 2)
-			{
-				m_fShownRadius = radius;
-				m_Light.SetRadius(radius);
-			}
-		}
+			UpdateRadius();
 
 		super.UpdateLook();
 		if (m_bCracked && !m_aWire.IsEmpty())

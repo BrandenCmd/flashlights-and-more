@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0BABB8A1E228CCD2}Assets/Items/Equipment/Flares/Particles/BFL_SignalMine_Pop.ptc"
+ Configurations {
+  PTCResourceClass PC {
+  }
+  PTCResourceClass XBOX_ONE : PC {
+  }
+  PTCResourceClass XBOX_SERIES : PC {
+  }
+  PTCResourceClass PS4 : PC {
+  }
+  PTCResourceClass PS5 : PC {
+  }
+  PTCResourceClass HEADLESS : PC {
+  }
+ }
+}

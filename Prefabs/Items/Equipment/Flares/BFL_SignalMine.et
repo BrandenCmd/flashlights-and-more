@@ -1,0 +1,117 @@
+GameEntity : "{FDFE541E5637535C}Prefabs/Items/Equipment/Flares/BFL_Flare_base.et" {
+ ID "55A7D261B60EF2BD"
+ components {
+  BFL_FlareItemComponent "{C0206020C65AB477}" {
+   Attributes SCR_ItemAttributeCollection "{53919F22516A59CC}" {
+    ItemDisplayName UIInfo "{3CE9A7060C0CA24C}" {
+     Name "SM Signal Mine"
+     Description "Soviet signal mine with 15 m of wire. Tie the wire to the ground, a wall or a tree, then set up the mine. Whoever walks into the wire sets it off, friend or foe. It whistles loudly for 9 seconds, then shoots 13 red and green stars into the air, each lighting up to 70 m around it. It does no damage and can be taken down as long as it has not gone off."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{74E169150064E690}" {
+     Weight 0.4
+     ItemVolume 220
+     RestingAdditiveOffsetLS 0.1265 0 0
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{552A7DE52BC82437}" {
+      CameraOrbitAngles -25 -25 0
+      CameraDistanceToItem 0.72
+      CameraOffset 0 0.03 0
+     }
+     SCR_SelectionMenuPreviewAttributes "{69FF53B595EFF478}" {
+      m_fCustomFov 20
+     }
+    }
+    CommonItemType "BFL_SIGNALMINE"
+   }
+  }
+  MeshObject "{8FAE7DF851744B6F}" {
+   Object "{AC884DF072B86111}Assets/Items/Equipment/Flares/BFL_SignalMine.xob"
+  }
+  SoundComponent "{24C83337215F67D1}" {
+   Filenames {
+    "{A5CE6028DA1529B0}Assets/Items/Equipment/Flares/Sounds/BFL_SignalMine.acp"
+   }
+  }
+  BFL_FlareDamageManager "{74602E17056986FE}" {
+   "Additional hit zones" {
+    SCR_HitZone Main {
+     HZDefault 1
+     MaxHealth 10
+     DamageThreshold 3
+    }
+   }
+  }
+  ActionsManagerComponent "{7A8621AE40B94AC2}" {
+   additionalActions {
+    BFL_DisarmTripFlareAction "{82A5DEF78AEFCF51}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo SCR_ActionUIInfo "{4EAF3A3ACDDA5F1F}" {
+      Name "Take down signal mine"
+      m_sIconName "pick-up"
+     }
+     Duration 2
+     "Sort Priority" 1
+    }
+   }
+  }
+  BFL_SignalMineComponent "{890A0F050AA3B632}" {
+   m_eUseMask 7
+   m_eAnimVariable MX991
+   m_aFade {
+    BFL_ChemlightFade "{CC5745F153FCF754}" {
+     m_fMinutes 0
+     m_fBrightness 1
+    }
+    BFL_ChemlightFade "{980ACB2BD5CBE28B}" {
+     m_fMinutes 0.4
+     m_fBrightness 1
+    }
+   }
+   m_vLightColor 1 0.62 0.3
+   m_fLightValue 5.6
+   m_fGroundLift 0
+   m_fGripOffset 0
+   m_vGrip -0.18 -0.36 0.4
+   m_vStick -0.35 1 0.4
+   m_vFingers 0.2 0.2 1
+   m_vElbow -0.35 -1 -0.2
+   m_vSwingBack -0.16 -0.5 0.46
+   m_vSwingFront -0.1 -0.62 0.5
+   m_sLitModel "{B4CC35002148219D}Assets/Items/Equipment/Flares/BFL_SignalMine_Fired.xob"
+   m_sBurnSound "SOUND_WHISTLE"
+   m_sPopEffect "{0BABB8A1E228CCD2}Assets/Items/Equipment/Flares/Particles/BFL_SignalMine_Pop.ptc"
+   m_aStars {
+    BFL_SignalStarKind "{75FC2D742D35447D}" {
+     m_vColor 1 0.13 0.08
+     m_fLightValue 8.2
+     m_fRadius 70
+     m_fBurnTime 3
+     m_sEffect "{137CF931CB343F70}Assets/Items/Equipment/Flares/Particles/BFL_SignalMine_StarRed.ptc"
+    }
+    BFL_SignalStarKind "{C09E99F87EEA9708}" {
+     m_vColor 0.16 1 0.28
+     m_fLightValue 8.2
+     m_fRadius 70
+     m_fBurnTime 3
+     m_sEffect "{F358EC630212569D}Assets/Items/Equipment/Flares/Particles/BFL_SignalMine_StarGreen.ptc"
+    }
+   }
+   m_sEffect "{620E4A5CDE72415A}Assets/Items/Equipment/Flares/Particles/BFL_SignalMine.ptc"
+   m_vFlame 0 0.12 0
+   m_fLightDistance 0.12
+   m_fFlicker 0.1
+   m_sIgniteSound "SOUND_POP"
+  }
+ }
+ {
+  LightEntity {
+   ID "74D574E8B13CADD1"
+   Color 1 0.62 0.3 1
+   LV 5.6
+   Radius 9
+  }
+ }
+}

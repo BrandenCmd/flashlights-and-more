@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{620E4A5CDE72415A}Assets/Items/Equipment/Flares/Particles/BFL_SignalMine.ptc"
+ Configurations {
+  PTCResourceClass PC {
+  }
+  PTCResourceClass XBOX_ONE : PC {
+  }
+  PTCResourceClass XBOX_SERIES : PC {
+  }
+  PTCResourceClass PS4 : PC {
+  }
+  PTCResourceClass PS5 : PC {
+  }
+  PTCResourceClass HEADLESS : PC {
+  }
+ }
+}

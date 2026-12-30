@@ -1,6 +1,6 @@
 # Flashlights & More
 
-Lights for Arma Reforger: a bright handheld flashlight that you aim where you look, a crewed searchlight on a tripod, 6-inch chemlights to crack and throw, a red road flare, and an M49A1 trip flare with a wire. The flashlight and the searchlight each come in a High-Power and a Standard version.
+Lights for Arma Reforger: a bright handheld flashlight that you aim where you look, a crewed searchlight on a tripod, 6-inch chemlights to crack and throw, a red road flare, and two trip flares with a wire: the US M49A1 and the Soviet SM signal mine. The flashlight and the searchlight each come in a High-Power and a Standard version.
 
 ## Which light to pick
 
@@ -14,6 +14,7 @@ Lights for Arma Reforger: a bright handheld flashlight that you aim where you lo
 | **Chemlight High Intensity** | 11 to 20 m around it | Held, thrown or dropped | 2 supplies | Lighting a room or a landing spot for minutes |
 | **Road Flare** | 20 m around it | Held, thrown or dropped | 2 supplies | Signals and roadblocks, for 15 minutes |
 | **M49A1 Trip Flare** | 300 m around it | Set up with a wire | 5 supplies | Showing who comes in, for 1 minute |
+| **SM Signal Mine** | 70 m around each star | Set up with a wire | 5 supplies | Raising the alarm: 9 seconds of whistle, then 13 coloured stars |
 
 The Standard versions of the flashlight and searchlight are separate items. They reach half as far as the High-Power versions and have half the brightness. The models, beam shapes, stances and controls are the same. The description of each light in the game also states its range.
 
@@ -111,14 +112,24 @@ A US surface trip flare on a stake, with up to 15 m of wire. When something walk
 
 If you walk more than 22 m away after tying the wire, or drop the flare, the wire comes loose and you start again.
 
-It is in the US and FIA arsenals under equipment and costs 5 supplies. The USSR has none, because it used a different device.
+It is in the US and FIA arsenals under equipment and costs 5 supplies. The USSR has the signal mine below instead.
 
-### Controls of both flares
+## SM Signal Mine
+
+The Soviet counterpart of the trip flare, a thin steel tube with a pull fuze and up to 15 m of wire. You set it up in the same way: tie the wire, walk to the other side, set up the mine. When something walks into the wire, it throws off its fuze and whistles for 9 seconds. It then shoots 13 stars into the air, red and green in turn, for about 13 seconds.
+
+- **An alarm more than a lamp.** The whistle carries about 500 m. Each star rises about 13 m, burns for 3 seconds and lights up 70 m around it, so the light moves and changes colour.
+- **Same rules as the M49A1.** It takes 3 seconds to arm, anyone sets it off, a hit sets it off, you can crawl below the wire, and it can be taken down in 2 seconds as long as it has not gone off.
+- **Does no damage.** It only gives sound and light.
+
+It is in the USSR and FIA arsenals under equipment and costs 5 supplies.
+
+### Controls of the flares
 
 | Action | Keyboard | Gamepad |
 | --- | --- | --- |
 | Light the road flare, then throw it | `R` | Right trigger |
-| Tie the wire, then set up the trip flare | `R` | Right trigger |
+| Tie the wire, then set up the trip flare or signal mine | `R` | Right trigger |
 | Put it away | Left mouse button | `Y` |
 
 ## Good to know
@@ -132,7 +143,7 @@ It is in the US and FIA arsenals under equipment and costs 5 supplies. The USSR 
 - All of the lights get dimmer towards the end of their range.
 - The game does not draw a light that reaches more than about 500 m from your camera. If you stand further along a searchlight's beam, the mod therefore draws the far part with a second light on your PC. It leaves the far part out when something blocks the beam before it.
 - For the same reason, the lit area around a trip flare gets smaller when you are more than 150 m away from it. From beyond about 420 m you see only the 30 m around it lit.
-- Multiplayer was tested with two players on a hosted game, and with one player on a dedicated server. The chemlights were tested with one player on a dedicated server, together with soldiers run by the server. So were the two flares, also with a player who joined after a trip flare was set up.
+- Multiplayer was tested with two players on a hosted game, and with one player on a dedicated server. The chemlights were tested with one player on a dedicated server, together with soldiers run by the server. So were the flares and the signal mine, the first two also with a player who joined after a trip flare was set up.
 
 ## Working on the mod
 

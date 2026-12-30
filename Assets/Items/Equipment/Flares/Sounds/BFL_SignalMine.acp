@@ -1,0 +1,802 @@
+AudioClass {
+ signals {
+  SignalClass {
+   id 59405
+   name "SimpleDistanceBlender2Steps"
+   tl -256 256
+   res "{E801AB59ABF0E75D}Sounds/_SharedData/Signals/SimpleHelpers/SimpleDistanceBlender2Steps.sig"
+   conns {
+    IOPConnectionClass iopConnection {
+     port 3
+     conn {
+      ConnectionsClass connections {
+       id 8
+       links {
+        ConnectionClass connection {
+         id 60428
+         port 1
+        }
+       }
+      }
+     }
+    }
+   }
+   inputsport {
+    1 3
+   }
+   outputsport {
+    4 7
+   }
+   inputvalues {
+    0 0
+   }
+   inputvaluesmin {
+    0 0
+   }
+   inputvaluesmax {
+    1 1
+   }
+   path "{E801AB59ABF0E75D}Sounds/_SharedData/Signals/SimpleHelpers/SimpleDistanceBlender2Steps.sig"
+  }
+  SignalClass {
+   id 78861
+   name "Occlusion"
+   tl 256 -592
+   res "{A45B14CDEA2D5DCD}Sounds/_SharedData/Signals/Props/Props_Occlusion.sig"
+   conns {
+    IOPConnectionClass iopConnection {
+    }
+    IOPConnectionClass iopConnection {
+    }
+   }
+   inputsport {
+    23 52
+   }
+   outputsport {
+    37
+   }
+   inputvalues {
+    0 1000
+   }
+   inputvaluesmin {
+    0 0
+   }
+   inputvaluesmax {
+    1 10000
+   }
+   path "{A45B14CDEA2D5DCD}Sounds/_SharedData/Signals/Props/Props_Occlusion.sig"
+  }
+  SignalClass {
+   id 93197
+   name "Signal Reverb"
+   tl 768 0
+   res "{76CBB40EF7F227B6}Sounds/_SharedData/Signals/Reverb/Reverb_Base.sig"
+   inputsport {
+    1 35 112
+   }
+   outputsport {
+    39 105 107 106 110
+   }
+   inputvalues {
+    40 0 16000
+   }
+   inputvaluesmin {
+    0 0 0
+   }
+   inputvaluesmax {
+    100 1 16000
+   }
+   path "{76CBB40EF7F227B6}Sounds/_SharedData/Signals/Reverb/Reverb_Base.sig"
+  }
+ }
+ sounds {
+  SoundClass {
+   id 31753
+   name "SOUND_WHISTLE"
+   comment "Whistle of the signal mine"
+   version 5
+   tl 512 -256
+   ctl 0 -24
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 86028
+       port 1
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18450
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    49 0
+   }
+   outState 21515
+   outStatePort 7175
+   speedOfSoundSimulation 1
+   DelayTransform 1
+   eventType "OnStart - Start"
+  }
+  SoundClass {
+   id 61449
+   name "SOUND_POP"
+   version 5
+   tl 512 256
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 64530
+       port 65
+      }
+      ConnectionClass connection {
+       id 81938
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    48 0
+   }
+   pu {
+    2 0
+   }
+   outState 21515
+   outStatePort 7175
+   speedOfSoundSimulation 1
+   "static" 1
+   threshold 0.1
+   reset 0.2
+  }
+ }
+ mixers {
+  MixerClass {
+   id 21515
+   name "OutputState"
+   version 4
+   tl 768 -176
+   res "{B764D803219C775E}Sounds/FinalMix.afm"
+   ins {
+    ConnectionsClass connections {
+     id 7175
+     links {
+      ConnectionClass connection {
+       id 31753
+       port 65
+      }
+      ConnectionClass connection {
+       id 61449
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 197639
+     links {
+      ConnectionClass connection {
+       id 91165
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 300039
+     links {
+      ConnectionClass connection {
+       id 94237
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 301063
+     links {
+      ConnectionClass connection {
+       id 92189
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 302087
+     links {
+      ConnectionClass connection {
+       id 90141
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    239075330 0
+   }
+   path "{B764D803219C775E}Sounds/FinalMix.afm"
+   inputs {
+    "WPN_Handling" "WPN_Shots" "WPN_Explosions" "WNP_BulletHits" "CHAR" "ENV_AMB_2D" "VEH_Animations" "Impacts" "Dialog" "ENV_Doors" "VEH_Engine" "VEH_Tires" "VON" "SFX" "SFX_Reverb_OBSOLETE" "VON_Reverb" "Dialog_Reverb" "Impacts_EXT" "ENV_AMB_3D" "WPN_SonicCracks" "CHAR_Gear" "PA" "SFX_Reverb_Exterior" "ENV_AMB_3D_Reverb_Exterior" "SFX_Direct" "SFX_Reverb_Small" "SFX_Reverb_Medium" "SFX_Reverb_Large" "WPN_Shots_Player" "Dialog_Reverb_Small" "Dialog_Reverb_Medium" "Dialog_Reverb_Large" "WPN_TravelingProjectile" "Dialog_Delay_Exterior" "SFX_Reverb_InCabin"
+   }
+  }
+ }
+ constants {
+  ConstantClass {
+   id 60428
+   name "Constant 45"
+   version 5
+   tl -512 256
+   "Constant values" {
+    IOPConstantsValueClass CLOSE_MAX {
+     Key "CLOSE_MAX"
+     Value 100
+     Port 1
+    }
+   }
+  }
+  ConstantClass {
+   id 86028
+   name "Trigger"
+   version 5
+   tl 512 -352
+   "Constant values" {
+    IOPConstantsValueClass Trigger {
+     Key "Trigger"
+     Value 1
+     Port 1
+    }
+   }
+  }
+ }
+ shaders {
+  ShaderClass {
+   id 18450
+   name "TRAVELNOISE Base Shader"
+   version 5
+   tl 256 -256
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 14364
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 17427
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 6165
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 2052
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+   ITD 0
+  }
+  ShaderClass {
+   id 64530
+   name "DEPLOYMENT Base Shader"
+   version 5
+   tl 256 256
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 14364
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 65555
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 89109
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 62468
+       port 65
+      }
+      ConnectionClass connection {
+       id 63492
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 81938
+   name "DEPLOYMENT Tail Shader"
+   version 5
+   tl 256 512
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 82972
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 65555
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 80900
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+  }
+ }
+ amplitudes {
+  AmplitudeClass : "{6AF012E167B3F145}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-25LUFS_to_-20LUFS.conf" {
+   id 17427
+   name "Amplitude -40LUFS to -35LUFS"
+   comment ""
+   version 5
+   tl 256 -416
+   parent "{6AF012E167B3F145}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-25LUFS_to_-20LUFS.conf"
+   outerRange 600
+   slopeFactor 30
+  }
+  AmplitudeClass : "{6AF012E167B3F145}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-25LUFS_to_-20LUFS.conf" {
+   id 65555
+   version 5
+   tl 256 176
+   parent "{6AF012E167B3F145}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-25LUFS_to_-20LUFS.conf"
+   outerRange 600
+  }
+ }
+ frequency {
+  FrequencyClass : "{0005FE42A6D80399}Sounds/_SharedData/Configs/Frequency/_SharedData/Frequency_DynamicUpdate.conf" {
+   id 6165
+   version 5
+   tl 256 -336
+   parent "{0005FE42A6D80399}Sounds/_SharedData/Configs/Frequency/_SharedData/Frequency_DynamicUpdate.conf"
+   ins {
+    ConnectionsClass connections {
+     id 4
+     links {
+      ConnectionClass connection {
+       id 78861
+       port 37
+      }
+     }
+    }
+   }
+   pi {
+    16 0
+   }
+   pu {
+    16 0
+   }
+  }
+  FrequencyClass : "{CA912C59A9267045}Sounds/_SharedData/Configs/Frequency/_SharedData/Frequency_Base.conf" {
+   id 89109
+   version 5
+   tl 256 96
+   parent "{CA912C59A9267045}Sounds/_SharedData/Configs/Frequency/_SharedData/Frequency_Base.conf"
+   ins {
+    ConnectionsClass connections {
+     id 4
+     links {
+      ConnectionClass connection {
+       id 78861
+       port 37
+      }
+     }
+    }
+   }
+   pi {
+    16 0
+   }
+  }
+ }
+ banks_local {
+  BankLocalClass {
+   id 2052
+   name "ProjectileTravelling Deployed"
+   comment "(Going down on parachute)"
+   version 7
+   tl 0 -256
+   ctl 0 -21
+   pu {
+    2 0
+   }
+   Volume 0
+   "Volume variance" 1
+   "Pitch variance" 0.25
+   "Termination Fade Out" 120
+   "Fade in time" 10
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{5D5FD3F6EDB8D534}Assets/Items/Equipment/Flares/Sounds/BFL_SignalMine_Whistle.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 62468
+   name "Deploy_Close"
+   version 7
+   tl 0 256
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 59405
+       port 4
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+   pu {
+    1 0
+   }
+   Volume 2
+   "Volume variance" 2
+   "Pitch variance" 1
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{65897BADBCAE62CF}Sounds/Ammo/Flares/Samples/40mm/Ammo_Flares_40mm_Deploy_Close_01.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{FC97C234A149535F}Sounds/Ammo/Flares/Samples/40mm/Ammo_Flares_40mm_Deploy_Close_02.wav"
+     Index 1
+    }
+    AudioBankSampleClass Sample {
+     Filename "{8B9DAABC55EBBC2F}Sounds/Ammo/Flares/Samples/40mm/Ammo_Flares_40mm_Deploy_Close_03.wav"
+     Index 2
+    }
+   }
+  }
+  BankLocalClass {
+   id 63492
+   name "Deploy_Far"
+   version 7
+   tl 0 336
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 59405
+       port 7
+      }
+     }
+    }
+   }
+   pi {
+    1 0
+   }
+   pu {
+    1 0
+   }
+   Volume 2
+   "Volume variance" 2
+   "Pitch variance" 1
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{8A7859DD9FEBD613}Sounds/Ammo/Flares/Samples/40mm/Ammo_Flares_40mm_Deploy_Far_01.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{1366E044820CE783}Sounds/Ammo/Flares/Samples/40mm/Ammo_Flares_40mm_Deploy_Far_02.wav"
+     Index 1
+    }
+    AudioBankSampleClass Sample {
+     Filename "{646C88CC76AE08F3}Sounds/Ammo/Flares/Samples/40mm/Ammo_Flares_40mm_Deploy_Far_03.wav"
+     Index 2
+    }
+   }
+  }
+  BankLocalClass {
+   id 80900
+   name "Deploy_Tail"
+   version 7
+   tl 0 512
+   pu {
+    1 0
+   }
+   Volume -12
+   "Volume variance" 2
+   "Pitch variance" 1
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{71DA40B0750B10AC}Sounds/Ammo/Flares/Samples/40mm/Ammo_Flares_40mm_Deploy_Tail_01.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{E8C4F92968EC213C}Sounds/Ammo/Flares/Samples/40mm/Ammo_Flares_40mm_Deploy_Tail_02.wav"
+     Index 1
+    }
+   }
+  }
+ }
+ spatialities {
+  SpatialityClass {
+   id 14364
+   name "Spatiality"
+   version 5
+   tl 256 -496
+   spatialFactor 1
+  }
+  SpatialityClass {
+   id 82972
+   name "Tail_Spatiality"
+   version 5
+   tl 256 432
+   SpatialFactorSource Curve
+   SFCurve {
+    CurvePoint "1" {
+    }
+    CurvePoint "2" {
+     X 300
+     Y 1
+    }
+   }
+  }
+ }
+ auxOuts {
+  AuxOutClass {
+   id 90141
+   name "AuxOut Rev Large"
+   version 5
+   tl 768 460.286
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 31753
+       port 5
+      }
+      ConnectionClass connection {
+       id 61449
+       port 5
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 93197
+       port 110
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 93197
+       port 39
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+   OSPort 302087
+  }
+  AuxOutClass {
+   id 91165
+   name "Reverb Ext Aux"
+   version 5
+   tl 768 -288
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 31753
+       port 5
+      }
+      ConnectionClass connection {
+       id 61449
+       port 5
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 93197
+       port 105
+      }
+     }
+    }
+   }
+   pi {
+    3 0
+   }
+   OSPort 197639
+  }
+  AuxOutClass {
+   id 92189
+   name "AuxOut Rev Medium"
+   version 5
+   tl 768 332.286
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 31753
+       port 5
+      }
+      ConnectionClass connection {
+       id 61449
+       port 5
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 93197
+       port 106
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 93197
+       port 39
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+   OSPort 301063
+  }
+  AuxOutClass {
+   id 94237
+   name "AuxOut Rev Small"
+   version 5
+   tl 768 200.65
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 31753
+       port 5
+      }
+      ConnectionClass connection {
+       id 61449
+       port 5
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 93197
+       port 107
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 93197
+       port 39
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+   OSPort 300039
+  }
+ }
+ groups {
+  GroupClass {
+   id 22531
+   name "Descending on parachute"
+   children {
+    17427 2052 6165 16406 31753 5129 18450 8196 15378 13324 14364 20499 10253 26647 24589 25622 27660 30732 33796 35845 37895 37910 38935 51222 58391 70678 78861 83980 86028
+   }
+   parent -1
+   Color 0.502 0 0.376 0.329
+  }
+  GroupClass {
+   id 77827
+   name "In-Air Deployment"
+   children {
+    63492 65555 61449 62468 64530 79884 80900 81938 82972 89109
+   }
+   parent -1
+   Color 0 0.271 0.597 0.329
+  }
+  GroupClass {
+   id 87043
+   name "Base Signals"
+   children {
+    59405 60428 85005
+   }
+   parent -1
+   Color 0.6 0.6 0.6 0.251
+  }
+ }
+ version 1
+}
