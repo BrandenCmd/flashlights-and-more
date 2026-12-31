@@ -5,7 +5,7 @@ GameEntity : "{FDFE541E5637535C}Prefabs/Items/Equipment/Flares/BFL_Flare_base.et
    Attributes SCR_ItemAttributeCollection "{53919F22516A59CC}" {
     ItemDisplayName UIInfo "{3CE9A7060C0CA24C}" {
      Name "M49A1 Trip Flare"
-     Description "Surface trip flare with 15 m of wire. Tie the wire to the ground, a wall or a tree, then set up the flare. Whoever walks into the wire sets it off, friend or foe. It burns for 1 minute and lights up to 300 m around it. It can be taken down as long as it has not burned."
+     Description "Surface trip flare with 15 m of wire. Tie the wire to the ground, a wall or a tree, then set up the flare. Whoever walks into the wire sets it off, friend or foe. So does cutting the wire. It burns for 1 minute, lights up to 200 m around it and burns whoever touches the flame. It can be disarmed at the flare itself as long as it has not gone off."
     }
     ItemPhysAttributes ItemPhysicalAttributes "{74E169150064E690}" {
      Weight 0.34
@@ -39,13 +39,12 @@ GameEntity : "{FDFE541E5637535C}Prefabs/Items/Equipment/Flares/BFL_Flare_base.et
   }
   ActionsManagerComponent "{7A8621AE40B94AC2}" {
    additionalActions {
-    BFL_DisarmTripFlareAction "{82A5DEF78AEFCF51}" {
+    BFL_MakeSafeTripFlareAction "{1FD629492AE47F5D}" {
      ParentContextList {
       "default"
      }
-     UIInfo SCR_ActionUIInfo "{4EAF3A3ACDDA5F1F}" {
-      Name "Take down trip flare"
-      m_sIconName "pick-up"
+     UIInfo SCR_ActionUIInfo "{051CA1980506BB6B}" {
+      Name "Disarm trip flare"
      }
      Duration 2
      "Sort Priority" 1
@@ -70,7 +69,7 @@ GameEntity : "{FDFE541E5637535C}Prefabs/Items/Equipment/Flares/BFL_Flare_base.et
     }
    }
    m_vLightColor 1 0.8 0.47
-   m_fLightValue 9.7
+   m_fLightValue 8.5
    m_fGroundLift 0
    m_fGripOffset 0
    m_vGrip -0.2 -0.42 0.4
@@ -81,7 +80,12 @@ GameEntity : "{FDFE541E5637535C}Prefabs/Items/Equipment/Flares/BFL_Flare_base.et
    m_vSwingFront -0.1 -0.62 0.5
    m_sLitModel "{4AF4E3D1A02F519D}Assets/Items/Equipment/Flares/BFL_TripFlare.xob"
    m_sLitRemap "$remap 'BFL_Flares_A390A57E470DD3E4' '{B421EAE7687749A2}Assets/Items/Equipment/Flares/Data/BFL_Flares_Burnt.emat';"
-   m_fRadius 300
+   m_fRadius 200
+   m_fBurnDamage 5
+   m_sStartEffect "{EF7A3D4F9A55898B}Assets/Items/Equipment/Flares/Particles/BFL_TripFlare_Start.ptc"
+   m_sBurntModel "{61130C4D3B1A196E}Assets/Items/Equipment/Flares/BFL_TripFlare_Remains.xob"
+   m_sBurntWallModel "{2B25679BB24B9971}Assets/Items/Equipment/Flares/BFL_TripFlare_RemainsWall.xob"
+   m_sWirePrefab "{7F8BEB816067E779}Prefabs/Items/Equipment/Flares/BFL_TripWire_Actions.et"
    m_sEffect "{22B7AFA8E833F1DB}Assets/Items/Equipment/Flares/Particles/BFL_TripFlare.ptc"
    m_vFlame 0 0.18 0.0365
    m_fLightDistance 0.1
@@ -93,8 +97,8 @@ GameEntity : "{FDFE541E5637535C}Prefabs/Items/Equipment/Flares/BFL_Flare_base.et
   LightEntity {
    ID "74D574E8B13CADD1"
    Color 1 0.8 0.47 1
-   LV 9.7
-   Radius 300
+   LV 8.5
+   Radius 200
    CastShadow 1
    NearPlane 0.1
   }

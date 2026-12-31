@@ -13,7 +13,7 @@ Lights for Arma Reforger: a bright handheld flashlight that you aim where you lo
 | **Chemlight Standard** | 3 to 5 m around it | Held, thrown or dropped | 1 supply | Marking a spot for hours |
 | **Chemlight High Intensity** | 11 to 20 m around it | Held, thrown or dropped | 2 supplies | Lighting a room or a landing spot for minutes |
 | **Road Flare** | 20 m around it | Held, thrown or dropped | 2 supplies | Signals and roadblocks, for 15 minutes |
-| **M49A1 Trip Flare** | 300 m around it | Set up with a wire | 5 supplies | Showing who comes in, for 1 minute |
+| **M49A1 Trip Flare** | 200 m around it | Set up with a wire | 5 supplies | Showing who comes in, for 1 minute |
 | **SM Signal Mine** | 70 m around each star | Set up with a wire | 5 supplies | Raising the alarm: 9 seconds of whistle, then 13 coloured stars |
 
 The Standard versions of the flashlight and searchlight are separate items. They reach half as far as the High-Power versions and have half the brightness. The models, beam shapes, stances and controls are the same. The description of each light in the game also states its range.
@@ -99,16 +99,17 @@ It is in the US, USSR and FIA arsenals under equipment and costs 2 supplies.
 
 ## M49A1 Trip Flare
 
-A US surface trip flare on a stake, with up to 15 m of wire. When something walks into the wire, it burns for 1 minute with a very bright, yellowish white light and some white smoke. It lights up 300 m around it and casts shadows.
+A US surface trip flare on a stake, with up to 15 m of wire. When something walks into the wire, it burns for 1 minute with a very bright, yellowish white light and some white smoke. It lights up 200 m around it and casts shadows. In the first seconds it throws a shower of sparks, and at the end only a burnt stake and some slag are left.
 
 1. Take it in the hand, aim at the ground, a wall or a tree close to you, and press the key. This ties the far end of the wire.
 2. Walk to the other side and press the key again to set up the flare. A see-through preview shows where it goes. It turns yellow when the wire is too long or something is in its way.
 
 - **It takes 3 seconds to arm.** Whoever still touches the wire at that moment can step away without setting it off.
 - **Friend or foe.** Players, soldiers run by the game and vehicles all set it off. So does a bullet that hits the flare.
+- **Cutting the wire sets it off too.** Anyone close to the wire gets the action "Cut trip wire", as the real flare also goes off when the pull on the wire is gone.
 - **Can be avoided.** On the ground, the wire is about 40 cm high. You can crawl below it.
-- **Can be taken down.** Hold the action on the flare for 2 seconds to get it back unused. Once it has burned it is used up.
-- **Does no damage.** It only gives light.
+- **Can be disarmed at the flare itself.** Find the flare and hold "Disarm trip flare" for 2 seconds. You get it back unused, or it stays there with the wire removed when you have no room. This works for friend and foe until it goes off.
+- **The flame burns.** Whoever stands in it hurts their legs and passes out after about 6 seconds. A long step away is safe.
 
 If you walk more than 22 m away after tying the wire, or drop the flare, the wire comes loose and you start again.
 
@@ -119,7 +120,7 @@ It is in the US and FIA arsenals under equipment and costs 5 supplies. The USSR 
 The Soviet counterpart of the trip flare, a thin steel tube with a pull fuze and up to 15 m of wire. You set it up in the same way: tie the wire, walk to the other side, set up the mine. When something walks into the wire, it throws off its fuze and whistles for 9 seconds. It then shoots 13 stars into the air, red and green in turn, for about 13 seconds.
 
 - **An alarm more than a lamp.** The whistle carries about 500 m. Each star rises about 13 m, burns for 3 seconds and lights up 70 m around it, so the light moves and changes colour.
-- **Same rules as the M49A1.** It takes 3 seconds to arm, anyone sets it off, a hit sets it off, you can crawl below the wire, and it can be taken down in 2 seconds as long as it has not gone off.
+- **Set up like the M49A1.** It takes 3 seconds to arm, anyone sets it off, a hit sets it off, you can crawl below the wire, and it can be taken down in 2 seconds as long as it has not gone off. Its wire cannot be cut.
 - **Does no damage.** It only gives sound and light.
 
 It is in the USSR and FIA arsenals under equipment and costs 5 supplies.
@@ -142,7 +143,7 @@ It is in the USSR and FIA arsenals under equipment and costs 5 supplies.
 - The flashlight cannot be held together with a pistol inside a vehicle, or while climbing or swimming.
 - All of the lights get dimmer towards the end of their range.
 - The game does not draw a light that reaches more than about 500 m from your camera. If you stand further along a searchlight's beam, the mod therefore draws the far part with a second light on your PC. It leaves the far part out when something blocks the beam before it.
-- For the same reason, the lit area around a trip flare gets smaller when you are more than 150 m away from it. From beyond about 420 m you see only the 30 m around it lit.
+- For the same reason, the lit area around a trip flare gets smaller when you are more than 250 m away from it. From beyond about 420 m you see only the 30 m around it lit.
 - Multiplayer was tested with two players on a hosted game, and with one player on a dedicated server. The chemlights were tested with one player on a dedicated server, together with soldiers run by the server. So were the flares and the signal mine, the first two also with a player who joined after a trip flare was set up.
 
 ## Working on the mod

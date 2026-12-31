@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A6D3810E55C6E07C}Assets/Items/Equipment/Flares/Data/BFL_FlareSpark.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

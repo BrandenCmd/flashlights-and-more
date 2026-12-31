@@ -7,7 +7,8 @@ enum BFL_ETripStage
 {
 	CARRIED,
 	WIRE_TIED, // still in the hand, the far end of the wire is fixed
-	SET
+	SET,
+	DISARMED // still stands there, but the wire is gone
 }
 
 //! Surface trip flare. The gadget key ties the far end of the wire, the same key then sets up the flare itself.
@@ -36,6 +37,8 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 	protected static const float QUERY_MARGIN = 8; // m, half a long vehicle
 	protected static const float MAX_LIGHT_REACH = 450; // m, lights whose far side is beyond this are not drawn
 	protected static const float MIN_LIGHT_RADIUS = 30; // m
+	protected static const float BURN_DISTANCE = 0.45; // m from the flame to the middle of a body
+	protected static const int BURNT_PARTS = 2; // hit zones next to the flame
 
 	protected static const ResourceName PEG_MODEL = "{B87EF7F772C0255C}Assets/Items/Equipment/Flares/BFL_TripPeg.xob";
 	protected static const ResourceName WIRE_LONG_MODEL = "{F863E961E26F8B73}Assets/Items/Equipment/Flares/BFL_TripWire_5m.xob";
@@ -47,6 +50,21 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 
 	[Attribute("300", UIWidgets.EditBox, desc: "How far it lights up the surroundings\n[m]", category: "Flare")]
 	protected float m_fRadius;
+
+	[Attribute("0", UIWidgets.EditBox, desc: "Damage to each body part next to the flame, twice a second", category: "Flare")]
+	protected float m_fBurnDamage;
+
+	[Attribute("", UIWidgets.ResourceNamePicker, desc: "Extra sparks of the first seconds", params: "ptc", category: "Flare")]
+	protected ResourceName m_sStartEffect;
+
+	[Attribute("", UIWidgets.ResourceNamePicker, desc: "What is left once it has burned", params: "xob", category: "Flare")]
+	protected ResourceName m_sBurntModel;
+
+	[Attribute("", UIWidgets.ResourceNamePicker, desc: "What is left on a wall once it has burned", params: "xob", category: "Flare")]
+	protected ResourceName m_sBurntWallModel;
+
+	[Attribute("", UIWidgets.ResourceNamePicker, desc: "Lets people cut the wire, which sets it off. Without it the wire cannot be cut.", params: "et", category: "Flare")]
+	protected ResourceName m_sWirePrefab;
 
 	[RplProp(onRplName: "OnTripReplicated")]
 	protected BFL_ETripStage m_eStage;
@@ -70,6 +88,7 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 	protected string m_sGhostLook;
 	protected bool m_bWallModel;
 	protected float m_fShownRadius;
+	protected bool m_bBurntLook;
 
 	// Where the key was pressed
 	protected vector m_vAskSpot;
@@ -81,6 +100,7 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 	protected ref map<IEntity, vector> m_mBefore = new map<IEntity, vector>(); // where everybody was at the last check
 	protected ref map<IEntity, vector> m_mNow = new map<IEntity, vector>();
 	protected ref array<IEntity> m_aNear = {};
+	protected IEntity m_WireActions;
 
 	//------------------------------------------------------------------------------------------------
 	override BFL_EHintItem GetHintItem()
@@ -98,6 +118,13 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 	bool IsSet()
 	{
 		return m_eStage == BFL_ETripStage.SET;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return true while it stands where somebody set it up, armed or not
+	bool IsPlaced()
+	{
+		return m_eStage == BFL_ETripStage.SET || m_eStage == BFL_ETripStage.DISARMED;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -355,6 +382,65 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 		m_mBefore.Clear();
 		GetGame().GetCallqueue().Remove(CheckWire);
 		GetGame().GetCallqueue().CallLater(CheckWire, WIRE_INTERVAL, true);
+		SpawnWireActions();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! On the server
+	protected void SpawnWireActions()
+	{
+		RemoveWireActions();
+		if (m_sWirePrefab.IsEmpty())
+			return;
+
+		vector transform[4];
+		vector from = GetPegEnd(m_vPeg, m_vPegNormal);
+		GetFlareTransform(m_vSpot, m_vSpotNormal, from, transform);
+		vector to = GetHook().Multiply4(transform);
+
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		Math3D.DirectionAndUpMatrix((to - from).Normalized(), vector.Up, params.Transform);
+		params.Transform[3] = from;
+		m_WireActions = GetGame().SpawnEntityPrefab(Resource.Load(m_sWirePrefab), GetOwner().GetWorld(), params);
+		if (!m_WireActions)
+			return;
+
+		BFL_TripWireComponent wire = BFL_TripWireComponent.Cast(m_WireActions.FindComponent(BFL_TripWireComponent));
+		if (wire)
+			wire.Setup(this, vector.Distance(from, to));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! On the server
+	protected void RemoveWireActions()
+	{
+		if (m_WireActions)
+			RplComponent.DeleteRplEntity(m_WireActions, false);
+
+		m_WireActions = null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! On the server: takes off the wire. Whoever does it gets the flare, or it stays there when they have no room.
+	//! \param[in] character
+	void Disarm(notnull ChimeraCharacter character)
+	{
+		if (!IsSet() || m_bCracked)
+			return;
+
+		GetGame().GetCallqueue().Remove(CheckWire);
+		RemoveWireActions();
+		SetStage(BFL_ETripStage.DISARMED);
+
+		InventoryStorageManagerComponent inventory = character.GetCharacterController().GetInventoryStorageManager();
+		if (inventory && inventory.TryInsertItem(GetOwner()))
+			return;
+
+		// It was exempt from being cleaned up while it was armed
+		SCR_GarbageSystem garbage = SCR_GarbageSystem.GetByEntityWorld(GetOwner());
+		if (garbage)
+			garbage.Insert(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -384,11 +470,12 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 		if (Replication.IsServer() && !m_bCracked)
 		{
 			// Taken down, or dropped halfway
-			bool taken = m_eStage == BFL_ETripStage.SET && mode != EGadgetMode.ON_GROUND;
+			bool taken = IsPlaced() && mode != EGadgetMode.ON_GROUND;
 			bool dropped = m_eStage == BFL_ETripStage.WIRE_TIED && mode == EGadgetMode.ON_GROUND;
 			if (taken || dropped)
 			{
 				GetGame().GetCallqueue().Remove(CheckWire);
+				RemoveWireActions();
 				SetStage(BFL_ETripStage.CARRIED);
 			}
 		}
@@ -403,7 +490,7 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 			return;
 
 		GetGame().GetCallqueue().Remove(ApplySet);
-		if (IsSet())
+		if (IsPlaced())
 			ApplySet(40);
 
 		UpdateModel();
@@ -414,7 +501,7 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 	//! Stands the flare up. It may still be in the hand on this machine, and the game lays it at the feet first.
 	protected void ApplySet(int tries)
 	{
-		if (!IsSet())
+		if (!IsPlaced())
 			return;
 
 		if (tries > 0)
@@ -442,13 +529,13 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 	//! The stake is not used on a wall
 	protected void UpdateModel()
 	{
-		bool wall = IsSet() && IsWall(m_vSpotNormal);
+		bool wall = IsPlaced() && IsWall(m_vSpotNormal);
 		if (wall == m_bWallModel || System.IsConsoleApp())
 			return;
 
 		m_bWallModel = wall;
 		string remap;
-		if (m_bLitLook)
+		if (m_bLitLook && !m_bBurntLook)
 			remap = m_sLitRemap;
 
 		Resource model = Resource.Load(GetLitModel());
@@ -459,6 +546,14 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 	//------------------------------------------------------------------------------------------------
 	override protected ResourceName GetLitModel()
 	{
+		if (m_bBurntLook)
+		{
+			if (m_bWallModel)
+				return m_sBurntWallModel;
+
+			return m_sBurntModel;
+		}
+
 		return GetSetModel(m_bWallModel);
 	}
 
@@ -469,7 +564,7 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 		if (System.IsConsoleApp() || !GetGame() || !GetGame().GetWorld())
 			return;
 
-		if (m_eStage == BFL_ETripStage.CARRIED)
+		if (m_eStage == BFL_ETripStage.CARRIED || m_eStage == BFL_ETripStage.DISARMED)
 		{
 			ClearView();
 			return;
@@ -799,7 +894,85 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 			return;
 
 		GetGame().GetCallqueue().Remove(CheckWire);
+		RemoveWireActions();
 		OnToggleActive(true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected void ShowLit()
+	{
+		super.ShowLit();
+		if (m_sStartEffect.IsEmpty() || GetAge() > FRESH_TIME || !IsBurning())
+			return;
+
+		ParticleEffectEntitySpawnParams params = new ParticleEffectEntitySpawnParams();
+		params.TargetWorld = GetOwner().GetWorld();
+		params.Parent = GetOwner();
+		params.Transform[3] = m_vFlame;
+		params.UseFrameEvent = true;
+		ParticleEffectEntity.SpawnParticleEffect(m_sStartEffect, params);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The can has melted away
+	protected void ShowBurnt()
+	{
+		m_bBurntLook = true;
+		Resource model = Resource.Load(GetLitModel());
+		if (model && model.IsValid())
+			GetOwner().SetObject(model.GetResource().ToVObject(), string.Empty);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected void CheckBurning()
+	{
+		super.CheckBurning();
+		if (m_fBurnDamage > 0 && IsBurning())
+			BurnNearby();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! On the server
+	protected void BurnNearby()
+	{
+		vector flame = GetFlamePosition();
+		m_aNear.Clear();
+		GetOwner().GetWorld().QueryEntitiesBySphere(flame, 2, AddNear, null, EQueryEntitiesFlags.DYNAMIC);
+		foreach (IEntity entity : m_aNear)
+		{
+			ChimeraCharacter character = ChimeraCharacter.Cast(entity);
+			if (!character)
+				continue;
+
+			// The body is about where the line from the feet to the eyes is
+			vector feet = character.GetOrigin();
+			vector body = character.EyePosition() - feet;
+			float share = Math.Clamp(vector.Dot(flame - feet, body) / Math.Max(body.LengthSq(), 0.0001), 0, 1);
+			if (vector.Distance(feet + body * share, flame) < BURN_DISTANCE)
+				Burn(character, flame);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void Burn(notnull ChimeraCharacter character, vector flame)
+	{
+		SCR_CharacterDamageManagerComponent damage = SCR_CharacterDamageManagerComponent.Cast(character.GetDamageManager());
+		if (!damage)
+			return;
+
+		array<HitZone> parts = {};
+		damage.GetPhysicalHitZones(parts);
+		damage.GetNearestHitZones(flame, parts, BURNT_PARTS);
+		vector hit[3];
+		hit[0] = flame;
+		hit[1] = (character.GetOrigin() - GetOwner().GetOrigin()).Normalized();
+		hit[2] = -hit[1];
+		foreach (HitZone part : parts)
+		{
+			SCR_DamageContext context = new SCR_DamageContext(EDamageType.FIRE, m_fBurnDamage, hit, character, part, Instigator.CreateInstigator(GetOwner()), null, -1, -1);
+			context.damageSource = GetOwner();
+			damage.HandleDamage(context);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -837,6 +1010,9 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 			UpdateRadius();
 
 		super.UpdateLook();
+		if (m_bCracked && !IsBurning() && !m_bBurntLook && !m_sBurntModel.IsEmpty())
+			ShowBurnt();
+
 		if (m_bCracked && !m_aWire.IsEmpty())
 			ClearWire();
 	}
@@ -874,6 +1050,9 @@ class BFL_TripFlareComponent : BFL_RoadFlareComponent
 	{
 		ClearGhost();
 		ClearView();
+		if (Replication.IsServer())
+			RemoveWireActions();
+
 		if (GetGame() && GetGame().GetCallqueue())
 		{
 			GetGame().GetCallqueue().Remove(CheckWire);

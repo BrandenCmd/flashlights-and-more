@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{EF7A3D4F9A55898B}Assets/Items/Equipment/Flares/Particles/BFL_TripFlare_Start.ptc"
+ Configurations {
+  PTCResourceClass PC {
+  }
+  PTCResourceClass XBOX_ONE : PC {
+  }
+  PTCResourceClass XBOX_SERIES : PC {
+  }
+  PTCResourceClass PS4 : PC {
+  }
+  PTCResourceClass PS5 : PC {
+  }
+  PTCResourceClass HEADLESS : PC {
+  }
+ }
+}

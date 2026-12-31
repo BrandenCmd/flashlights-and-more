@@ -1,0 +1,274 @@
+GenericEntity {
+ ID "3E0481824B99E540"
+ components {
+  BFL_TripWireComponent "{0ECDC138D6D39D18}" {
+  }
+  MeshObject "{B27792F10963AB4E}" {
+   Object "{BE0C1D117A8C9D90}Assets/Items/Equipment/Flares/BFL_TripWire_Reach.xob"
+  }
+  ActionsManagerComponent "{64E6B72668021130}" {
+   ActionContexts {
+    UserActionContext "{AED46EFEBAA673F0}" {
+     ContextName "wire0"
+     Position PointInfo "{5975CE37EB34282B}" {
+      Offset 0 0 0
+     }
+     Radius 0.5
+    }
+    UserActionContext "{B59D4D456D02039A}" {
+     ContextName "wire1"
+     Position PointInfo "{8E0E6EFEAE3B89F4}" {
+      Offset 0 0 1
+     }
+     Radius 0.5
+    }
+    UserActionContext "{4F3AB3FF539191F4}" {
+     ContextName "wire2"
+     Position PointInfo "{3BD6BB15A95E326C}" {
+      Offset 0 0 2
+     }
+     Radius 0.5
+    }
+    UserActionContext "{FAC23399EFA17D0E}" {
+     ContextName "wire3"
+     Position PointInfo "{CADEC06F2660295B}" {
+      Offset 0 0 3
+     }
+     Radius 0.5
+    }
+    UserActionContext "{2C52BFB2170265EC}" {
+     ContextName "wire4"
+     Position PointInfo "{0352E2B853EC65E7}" {
+      Offset 0 0 4
+     }
+     Radius 0.5
+    }
+    UserActionContext "{8552AC9B676347E9}" {
+     ContextName "wire5"
+     Position PointInfo "{E10F5F25CAFBDF9F}" {
+      Offset 0 0 5
+     }
+     Radius 0.5
+    }
+    UserActionContext "{036710A8DB04969A}" {
+     ContextName "wire6"
+     Position PointInfo "{B64179E5F703B892}" {
+      Offset 0 0 6
+     }
+     Radius 0.5
+    }
+    UserActionContext "{D447EFB3632DB087}" {
+     ContextName "wire7"
+     Position PointInfo "{0B405E1975D28953}" {
+      Offset 0 0 7
+     }
+     Radius 0.5
+    }
+    UserActionContext "{15ED61F421F57A92}" {
+     ContextName "wire8"
+     Position PointInfo "{4E65F3097F795368}" {
+      Offset 0 0 8
+     }
+     Radius 0.5
+    }
+    UserActionContext "{6D919A5C3DF7B176}" {
+     ContextName "wire9"
+     Position PointInfo "{9681EC561042F75B}" {
+      Offset 0 0 9
+     }
+     Radius 0.5
+    }
+    UserActionContext "{DF9C40C61D22E92E}" {
+     ContextName "wire10"
+     Position PointInfo "{C4C22E122BEA691C}" {
+      Offset 0 0 10
+     }
+     Radius 0.5
+    }
+    UserActionContext "{20D55D0599CA00A0}" {
+     ContextName "wire11"
+     Position PointInfo "{59EE3626D52C78C8}" {
+      Offset 0 0 11
+     }
+     Radius 0.5
+    }
+    UserActionContext "{A56DF5BA69CADEAF}" {
+     ContextName "wire12"
+     Position PointInfo "{383CA7DC3C4A1458}" {
+      Offset 0 0 12
+     }
+     Radius 0.5
+    }
+    UserActionContext "{DADA7B7BCED0BA84}" {
+     ContextName "wire13"
+     Position PointInfo "{0DBDD9B57DB09747}" {
+      Offset 0 0 13
+     }
+     Radius 0.5
+    }
+    UserActionContext "{A70436B768C5A71F}" {
+     ContextName "wire14"
+     Position PointInfo "{28465AC966B9A37D}" {
+      Offset 0 0 14
+     }
+     Radius 0.5
+    }
+   }
+   additionalActions {
+    BFL_CutTripWireAction "{B852F661313C2037}" {
+     ParentContextList {
+      "wire0"
+     }
+     UIInfo UIInfo "{712F7B44267C9240}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 0
+    }
+    BFL_CutTripWireAction "{D80A0DAB7D429A06}" {
+     ParentContextList {
+      "wire1"
+     }
+     UIInfo UIInfo "{D48BC1A120F7F837}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 1
+    }
+    BFL_CutTripWireAction "{A8A11B68A49C51CA}" {
+     ParentContextList {
+      "wire2"
+     }
+     UIInfo UIInfo "{BFAABE516762CE4A}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 2
+    }
+    BFL_CutTripWireAction "{881E1481F57425CE}" {
+     ParentContextList {
+      "wire3"
+     }
+     UIInfo UIInfo "{58EEE80281E79615}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 3
+    }
+    BFL_CutTripWireAction "{6C35F2C733BA755F}" {
+     ParentContextList {
+      "wire4"
+     }
+     UIInfo UIInfo "{6B7A7754B407289F}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 4
+    }
+    BFL_CutTripWireAction "{04476592D6666F4D}" {
+     ParentContextList {
+      "wire5"
+     }
+     UIInfo UIInfo "{C46F527146E4D145}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 5
+    }
+    BFL_CutTripWireAction "{2767748EAAF82F5F}" {
+     ParentContextList {
+      "wire6"
+     }
+     UIInfo UIInfo "{4F97D17ACA98E7C6}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 6
+    }
+    BFL_CutTripWireAction "{28FFB8CD93DC0D51}" {
+     ParentContextList {
+      "wire7"
+     }
+     UIInfo UIInfo "{42FF77A3F665C6EC}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 7
+    }
+    BFL_CutTripWireAction "{122CDCCCC15AC798}" {
+     ParentContextList {
+      "wire8"
+     }
+     UIInfo UIInfo "{272062523A471782}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 8
+    }
+    BFL_CutTripWireAction "{4CE14A7C9E7D7079}" {
+     ParentContextList {
+      "wire9"
+     }
+     UIInfo UIInfo "{C70A4E331F1BE54C}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 9
+    }
+    BFL_CutTripWireAction "{09E2A02E82E5548A}" {
+     ParentContextList {
+      "wire10"
+     }
+     UIInfo UIInfo "{F4E5814C5BED57F1}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 10
+    }
+    BFL_CutTripWireAction "{CF5F22AB78D4B5A2}" {
+     ParentContextList {
+      "wire11"
+     }
+     UIInfo UIInfo "{9199567160A5C5D3}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 11
+    }
+    BFL_CutTripWireAction "{D4A91DC60B08D3D1}" {
+     ParentContextList {
+      "wire12"
+     }
+     UIInfo UIInfo "{3C9158414594C939}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 12
+    }
+    BFL_CutTripWireAction "{C162972410F0E300}" {
+     ParentContextList {
+      "wire13"
+     }
+     UIInfo UIInfo "{0CE6EE940781D037}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 13
+    }
+    BFL_CutTripWireAction "{9C405BCF30F0ED1B}" {
+     ParentContextList {
+      "wire14"
+     }
+     UIInfo UIInfo "{BB5F9BF5CEF35A35}" {
+      Name "Cut trip wire"
+     }
+     Duration 1
+     m_fAlong 14
+    }
+   }
+  }
+  RplComponent "{3BCC88DD70FB9A5B}" {
+   "Rpl State Override" Runtime
+  }
+ }
+}

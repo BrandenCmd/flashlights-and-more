@@ -1,0 +1,12 @@
+Particle {
+ AlbedoMap "{8DD2C7AE0F3F787F}Particles/_Textures/Sparks_06_BC.edds"
+ Emissive 1 1 1 0
+ EmissiveLV 4.3
+ EmissiveAbsoluteLV 0
+ AlphaToEmissiveLV FromAlphaCurves
+ BlendMode Additive_AlphaModulate
+ SphereSizeMultiplier 0
+ Softness 0
+ CameraBlendNear 0.05
+ CameraBlendFar 0.1
+}
